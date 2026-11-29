@@ -149,6 +149,16 @@ namespace esphome
             std::string to_string();
         };
 
+        struct NonNasaCommandC3 // from outdoor unit; payload byte 3 (data[7]) looks like the inverter
+                               // power factor in percent (0 idle, 63 DHW @36Hz, 86 heating
+                               // @56Hz; cross-checked against a wall meter: ~2040W x 0.86
+                               // ~= 1755W vs ~1700W measured)
+        {
+            uint8_t power_factor_percent = 0; // data[3]
+
+            std::string to_string();
+        };
+
         struct NonNasaCommand1C // from indoor/hydro unit of heat pumps: four big-endian
                                // int16 values in 0.1 °C units (verified against the unit's own
                                // display: room, water outlet, second water temp, DHW tank)
@@ -176,6 +186,7 @@ namespace esphome
         enum class NonNasaCommand : uint8_t
         {
             Cmd1C = 0x1c,
+            CmdC3 = 0xc3,
             Cmd20 = 0x20,
             Cmd54 = 0x54,
             Cmd8D = 0x8d,
@@ -202,6 +213,7 @@ namespace esphome
             union
             {
                 NonNasaCommand1C command1C;
+                NonNasaCommandC3 commandC3;
                 NonNasaCommand20 command20;
                 NonNasaCommandRaw command54; // Control message ack
                 NonNasaCommand8D command8D;

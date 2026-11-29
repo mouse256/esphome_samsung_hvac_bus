@@ -26,6 +26,9 @@ static const string F3_DHW = "32c800f3243300003c9800008834"; // 36Hz max, 5.1kW,
 static const string C1C_HEAT = "3200c81c00eb0119011901c3fd34";
 // CmdC0 with condenser mid raw 0x2e: must decode as -9C, not wrap to 247C
 static const string C0_NEG = "32c800c08a0084003700692e7634";
+// CmdC3 from the logs: power factor byte data[3] = 0 idle, 0x3f (63%) DHW, 0x56 (86%) heating
+static const string C3_HEAT = "32c800c300000056001000004d34";
+static const string C3_DHW = "32c800c30000003f001000002434";
 
 static void feed(DebugTarget &target, const string &hex)
 {
@@ -66,10 +69,13 @@ int main()
     feed(t, C1_DHW);
     feed(t, F0_DHW);
     feed(t, F1_DHW);
+    feed(t, C3_DHW);  // PF 0.63 before F3, as on the real bus (C3 and F3 rotate)
     feed(t, F3_DHW);
     feed(t, F3_DHW); // second sample so the cumulative energy tracker has a delta
     feed(t, C1C_HEAT);
     feed(t, C0_NEG);
+    feed(t, C3_HEAT); // PF 0.86
+    feed(t, F3_DHW);  // F3 again with the heating PF now in effect
 
     int failures = 0;
     auto check = [&](bool ok, const string &what)
@@ -102,7 +108,9 @@ int main()
     check(t.custom.count(0xF104) && near(t.custom[0xF104], 160.0f), "F1 EEV_D=160 via 0xF104");
 
     // CmdF3 -> dedicated power sensors (same as Cmd8D) + custom sensors
-    check(t.last_set_outdoor_instantaneous_power_address == "c8" && near(t.last_set_outdoor_instantaneous_power_value, 182.4f), "F3 instantaneous power 182.4W");
+    // F3 power = current x voltage (no 0.1 factor): 6.0 A x 304 V = 1824 W
+    // (the old formula with *0.1 gave 182.4 W, ~10x too low vs. real measurements)
+    check(t.last_set_outdoor_instantaneous_power_address == "c8" && near(t.last_set_outdoor_instantaneous_power_value, 1824.0f), "F3 instantaneous power 1824W (I x V)");
     check(near(t.last_set_outdoor_current_value, 6.0f), "F3 current 6.0A (pre-filter)");
     check(near(t.last_set_outdoor_voltage_value, 304.0f), "F3 voltage 304V");
     check(t.last_set_outdoor_cumulative_energy_address == "c8", "F3 cumulative energy published");
@@ -118,6 +126,10 @@ int main()
     // negative temperature must not wrap (condenser mid raw 0x2e -> -9C, was 247C)
     check(t.custom.count(0xC007) && near(t.custom[0xC007], -9.0f), "C0 condenser mid -9C (signed) via 0xC007");
     check(near(t.last_set_outdoor_temperature_value, 0.0f), "C0 outdoor temp 0C");
+
+    // CmdC3 power factor + F3 estimated AC power (1824 W x 0.86 = 1568.64 W)
+    check(t.custom.count(0xC301) && near(t.custom[0xC301], 0.86f), "C3 power factor 0.86 via 0xC301");
+    check(t.custom.count(0xF303) && near(t.custom[0xF303], 1824.0f * 0.86f), "F3 est. AC power 1824W x PF 0.86 via 0xF303");
 
     cout << (failures == 0 ? "ALL PASS" : to_string(failures) + " FAILURES") << endl;
     return failures == 0 ? 0 : 1;

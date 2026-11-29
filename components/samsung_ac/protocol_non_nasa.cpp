@@ -68,6 +68,10 @@ namespace esphome
 
         std::map<std::string, CumulativeEnergyTracker> cumulative_energy_trackers_;
 
+        // Last seen CmdC3 power factor per source address (CmdF3 and CmdC3 arrive in
+        // rotation on the same bus, so the F3 handler uses the most recent C3 value)
+        std::map<std::string, float> nonnasa_power_factor_;
+
         // Energy calculation constants
         // MIN_DELTA_MS: Minimum time delta between energy updates (100ms)
         //   - Skips calculations for very small intervals (negligible energy)
@@ -443,6 +447,11 @@ namespace esphome
             return str;
         }
 
+        std::string NonNasaCommandC3::to_string()
+        {
+            return "power_factor[%]:" + std::to_string(power_factor_percent);
+        }
+
         std::string NonNasaCommand1C::to_string()
         {
             std::string str;
@@ -465,6 +474,11 @@ namespace esphome
             case NonNasaCommand::Cmd1C:
             {
                 str += "command1C:{" + command1C.to_string() + "}";
+                break;
+            }
+            case NonNasaCommand::CmdC3:
+            {
+                str += "commandC3:{" + commandC3.to_string() + "}";
                 break;
             }
             case NonNasaCommand::Cmd20:
@@ -563,6 +577,10 @@ namespace esphome
                 command1C.dhw_tank_temp_c = (float)((data[10] << 8) | data[11]) / 10.0f;
                 return {DecodeResultType::Processed, 14};
 
+            case NonNasaCommand::CmdC3:
+                commandC3.power_factor_percent = data[7]; // payload byte 3
+                return {DecodeResultType::Processed, 14};
+
             case NonNasaCommand::Cmd20:
                 command20.target_temp = Temperature::decode(data[4]);
                 command20.room_temp = Temperature::decode(data[5]);
@@ -643,9 +661,13 @@ namespace esphome
             case NonNasaCommand::CmdF3:
                 commandF3.inverter_max_frequency_hz = data[4];
                 commandF3.inverter_total_capacity_requirement_kw = (float)data[5] / 10;
+                // CmdF3 current is in 0.1 A units (data[8]/10 = amperes) and voltage is the
+                // DC link voltage (data[9]*2, ~300 V). Real power is I x V, e.g. 6.9 A x
+                // 296 V ~= 2 kW while heating — NOT scaled by 0.1 like Cmd8D (whose raw
+                // current is in 0.01 A units and is compensated by the sensor filter).
                 commandF3.inverter_current_a = (float)data[8] / 10;
                 commandF3.inverter_voltage_v = (float)data[9] * 2;
-                commandF3.inverter_power_w = commandF3.inverter_current_a * 0.1f * commandF3.inverter_voltage_v;
+                commandF3.inverter_power_w = commandF3.inverter_current_a * commandF3.inverter_voltage_v;
                 return {DecodeResultType::Processed, 14};
 
             default:
@@ -1124,6 +1146,14 @@ namespace esphome
                 // CmdC1 comes from the outdoor unit and contains the sump (oil) temperature
                 target->set_custom_sensor(nonpacket_.src, 0xC101, nonpacket_.commandC1.outdoor_unit_sump_temp.to_celsius());
             }
+            else if (nonpacket_.cmd == NonNasaCommand::CmdC3)
+            {
+
+                // CmdC3 payload byte 3 (data[7]) is the inverter power factor in percent (0 when idle)
+                float pf = nonpacket_.commandC3.power_factor_percent / 100.0f;
+                nonnasa_power_factor_[nonpacket_.src] = pf;
+                target->set_custom_sensor(nonpacket_.src, 0xC301, pf);
+            }
             else if (nonpacket_.cmd == NonNasaCommand::Cmd8D)
             {
                 // Cmd8D comes from the outdoor unit and contains power/energy sensor data
@@ -1199,6 +1229,12 @@ namespace esphome
 
                 target->set_custom_sensor(nonpacket_.src, 0xF301, (float)nonpacket_.commandF3.inverter_max_frequency_hz);
                 target->set_custom_sensor(nonpacket_.src, 0xF302, nonpacket_.commandF3.inverter_total_capacity_requirement_kw);
+
+                // Estimated AC input power of the inverter: DC link power x power factor
+                // (CmdC3). Empirically matches a wall meter better than raw I x V.
+                auto pf_it = nonnasa_power_factor_.find(nonpacket_.src);
+                if (pf_it != nonnasa_power_factor_.end())
+                    target->set_custom_sensor(nonpacket_.src, 0xF303, nonpacket_.commandF3.inverter_power_w * pf_it->second);
             }
             else if (nonpacket_.cmd == NonNasaCommand::CmdC6)
             {
