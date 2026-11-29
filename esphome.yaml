@@ -1,0 +1,285 @@
+# Board: M5Stack ATOM Lite (M5Stack)
+# Definition: definitions/boards/m5stack-atom-lite/manifest.yaml
+
+esphome:
+  name: warmtepomp-f1f2
+  friendly_name: Warmtepomp-f1f2
+
+esp32:
+  variant: esp32
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "xx"
+
+ota:
+  - platform: esphome
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: Warmtepomp-f1f2 Fallback Hotspot
+    password: "xx"
+
+captive_portal:
+
+  # Specify pins used by the board to comunicate with RS485 board - in this case M5STACK
+uart:
+  tx_pin: GPIO19   # Use GPIO26 for ATOM Tail485 
+  rx_pin: GPIO22   # Use GPIO32 for ATOM Tail485
+  # For older devices it could also be 2400. But you should start with 9600.
+  baud_rate: 9600
+  parity: EVEN
+
+## SAMSUNG AC CONFIGURATION
+
+# Import custom component from GitHub
+external_components:
+  - source: github://omerfaruk-aran/esphome_samsung_hvac_bus@main # Use @stable if you want a more stable experience, but note a lot of this example code breaks.
+    components: [samsung_ac]
+
+# Configuration of AC component
+samsung_ac:
+
+  # non_nasa_keepalive: Prevents some Non-NASA units from sleeping when idle.
+  # This increases bus traffic slightly; disable if you don't need idle telemetry.
+  non_nasa_keepalive: true
+
+  # (Non-NASA only) Optional TX delay before sending frames (in milliseconds).
+  # Use this if you see unstable communication (missed responses / collisions) on the bus.
+  # 0 = no delay (send immediately). Recommended tuning range: 10–50 ms; 30 ms is a safe starting point.
+  # Note: Setting this too high can make commands/keepalives feel slower.
+  non_nasa_tx_delay_ms: 30
+
+
+  # Enable 'debug_log_messages_on_change' to log sensor data changes within 120 seconds
+  # When set to true, this option logs the sensor data only when the value changes within a 120-second interval,
+  # reducing redundant log messages and focusing on real-time data changes.
+  debug_log_messages_on_change: true  # Enable log messages on change within 120 seconds
+  
+  # When enabled (set to true), this option will log the messages associated with undefined codes on the device. This is useful for debugging and identifying any unexpected or unknown codes that the device may receive during operation.
+  debug_log_undefined_messages: true
+  
+  # When enabled (set to true), this option logs messages associated with defined codes on the device. This helps in monitoring the behavior of the device by recording the activity related to known, expected codes.
+  debug_log_messages: true
+
+  # For half duplex RS485 board with DI, DE, RE, and RO pins, you have to control read/write with control pin
+  # see https://microcontrollerslab.com/rs485-serial-communication-esp32-esp8266-tutorial/ for wiring
+  #flow_control_pin: GPIO4
+
+  # Capabilities: Define which features your AC system supports.
+  # - fan_modes is enabled by default (fan speed controls will be shown in HA)
+  # - vertical_swing and horizontal_swing are disabled by default
+  # - turbo_mode is enabled by default; set it to false if your unit has no Turbo fan speed
+  # - fan_mode_medium (default false) names the middle speed "medium" instead of "middle",
+  #   so Home Assistant lists auto, low, medium, high (with "middle" it shows after "high")
+  # You can set these globally here, or override per indoor unit under `devices:`
+  capabilities:
+    fan_modes: true
+    turbo_mode: true
+    #fan_mode_medium: true
+    vertical_swing: false
+    horizontal_swing: false
+
+
+  devices:
+    # NonNASA bus (see agents.md): outdoor unit = "c8", indoor/hydro unit = "00".
+    # Discovered devices in the log: Outdoor: c8 / Indoor: 00
+
+    # Indoor/hydro unit - receives Cmd20 status packets (room/target/pipe temps,
+    # power, mode, fan speed, wind direction). All entities below are fed by Cmd20.
+    - address: "00"
+      climate:
+        name: "Warmtepomp climate"
+      room_temperature:
+        name: "Room temperature"
+      target_temperature:
+        name: "Target temperature"
+      power:
+        name: "Warmtepomp power"
+      mode:
+        name: "Warmtepomp mode"
+      # EVA (evaporator/refrigerant) temperatures at the indoor unit, from Cmd20 pipe_in/pipe_out
+      indoor_eva_in_temperature:
+        name: "Indoor EVA in temperature"
+      indoor_eva_out_temperature:
+        name: "Indoor EVA out temperature"
+
+      # Cmd1C from the hydro unit: 0.1 °C resolution temperatures (verified against the
+      # unit's own display in heating mode: room 23.5, water outlet 28.1, DHW tank 45.1)
+      custom_sensor:
+        - name: "Room temperature (0.1°C)"     # 0x1C01
+          message: 0x1C01
+          unit_of_measurement: "°C"
+          device_class: temperature
+          state_class: measurement
+          accuracy_decimals: 1
+        - name: "Water outlet temperature"     # 0x1C02
+          message: 0x1C02
+          unit_of_measurement: "°C"
+          device_class: temperature
+          state_class: measurement
+          accuracy_decimals: 1
+        - name: "Water temperature 2"          # 0x1C03 (second water probe, ~same as outlet here)
+          message: 0x1C03
+          unit_of_measurement: "°C"
+          device_class: temperature
+          state_class: measurement
+          accuracy_decimals: 1
+          entity_category: diagnostic
+        - name: "DHW tank temperature"         # 0x1C04 (probe from indoor unit to the tank)
+          message: 0x1C04
+          unit_of_measurement: "°C"
+          device_class: temperature
+          state_class: measurement
+          accuracy_decimals: 1
+      # NOTE: water_temperature / water_target_temperature / water_heater_mode are NASA-only
+      # message numbers (0x4237 etc.); the NonNASA code hard-sets water heater fields to
+      # off/unknown, so they are left out here on purpose.
+
+    # Outdoor unit - receives CmdC0 (temperatures), CmdF0 (error code, inverter freqs,
+    # defrost, fan). Cmd8D (power/energy) is never sent by this unit, see notes below.
+    - address: "c8"
+      outdoor_temperature: # from CmdC0
+        name: "Outdoor temperature"
+
+      error_code: # from CmdF0 (ou_error_code)
+        name: "Outdoor error code"
+
+      # Power/energy sensors - on this heat pump they are fed by CmdF3 (this unit never
+      # sends Cmd8D); the component routes CmdF3 into the same sensors and integrates
+      # cumulative energy from it (see process_non_nasa_packet, CmdF3 case).
+      outdoor_instantaneous_power:
+        name: "Outdoor Instantaneous Power"
+      outdoor_cumulative_energy:
+        name: "Outdoor Cumulative Energy"
+      outdoor_current:
+        name: "Outdoor Current"
+        # CmdF3 reports current already in amperes (raw/10); the schema's default
+        # multiply: 0.1 filter is meant for Cmd8D units and would show 0.68 A here.
+        filters: []
+      outdoor_voltage:
+        name: "Outdoor Voltage"
+
+      # Fields published by the component under fixed message numbers
+      # (see process_non_nasa_packet in protocol_non_nasa.cpp)
+      custom_sensor:
+        # --- CmdF0 (status/error) ---
+        - name: "Defrost control"            # 0xF004, 1 = defrosting
+          message: 0xF004
+          type: binary
+          icon: "mdi:snowflake-melt"
+          entity_category: diagnostic
+        - name: "Inverter order frequency"   # 0xF005, Hz
+          message: 0xF005
+          unit_of_measurement: "Hz"
+          icon: "mdi:sine-wave"
+          entity_category: diagnostic
+        - name: "Inverter target frequency"  # 0xF006, Hz
+          message: 0xF006
+          unit_of_measurement: "Hz"
+          icon: "mdi:sine-wave"
+          entity_category: diagnostic
+        - name: "Inverter current frequency" # 0xF007, Hz
+          message: 0xF007
+          unit_of_measurement: "Hz"
+          icon: "mdi:sine-wave"
+          entity_category: diagnostic
+        - name: "ODU BLDC fan"               # 0xF008, fan speed level
+          message: 0xF008
+          type: binary
+          icon: "mdi:fan"
+          entity_category: diagnostic
+        # --- CmdC0 (outdoor unit state, incl. DHW/heating activity) ---
+        - name: "ODU operation mode"         # 0xC001, raw mode byte (0x88 idle, 0x8a DHW/heating)
+          message: 0xC001
+          entity_category: diagnostic
+        - name: "ODU 4-way valve"            # 0xC002, 1 = heating/DHW
+          message: 0xC002
+          type: binary
+          icon: "mdi:valve"
+          entity_category: diagnostic
+        - name: "ODU hot gas bypass"         # 0xC003
+          message: 0xC003
+          type: binary
+          entity_category: diagnostic
+        - name: "ODU compressor"             # 0xC004, 1 = running
+          message: 0xC004
+          type: binary
+          device_class: running
+          entity_category: diagnostic
+        - name: "ODU AC fan"                 # 0xC005, fan level
+          message: 0xC005
+          icon: "mdi:fan"
+          entity_category: diagnostic
+        - name: "ODU discharge temperature"  # 0xC006, °C
+          message: 0xC006
+          unit_of_measurement: "°C"
+          device_class: temperature
+          state_class: measurement
+          accuracy_decimals: 1
+        - name: "ODU condenser mid temperature" # 0xC007, °C
+          message: 0xC007
+          unit_of_measurement: "°C"
+          device_class: temperature
+          state_class: measurement
+          accuracy_decimals: 1
+        # --- CmdC1 ---
+        - name: "ODU sump temperature"       # 0xC101, °C
+          message: 0xC101
+          unit_of_measurement: "°C"
+          device_class: temperature
+          state_class: measurement
+          accuracy_decimals: 1
+          entity_category: diagnostic
+        # --- CmdF1 (expansion valves) ---
+        - name: "EEV A"
+          message: 0xF101
+          entity_category: diagnostic
+        - name: "EEV B"
+          message: 0xF102
+          entity_category: diagnostic
+        - name: "EEV C"
+          message: 0xF103
+          entity_category: diagnostic
+        - name: "EEV D"
+          message: 0xF104
+          entity_category: diagnostic
+        # --- CmdF3 (inverter) ---
+        - name: "Inverter max frequency"     # 0xF301, Hz
+          message: 0xF301
+          unit_of_measurement: "Hz"
+          icon: "mdi:sine-wave"
+          entity_category: diagnostic
+        - name: "Inverter capacity requirement" # 0xF302, kW
+          message: 0xF302
+          unit_of_measurement: "kW"
+          device_class: power
+          state_class: measurement
+          accuracy_decimals: 2
+          entity_category: diagnostic
+        - name: "Estimated AC input power"   # 0xF303 = F3 power (I x V) x power factor
+          message: 0xF303
+          unit_of_measurement: "W"
+          device_class: power
+          state_class: measurement
+          accuracy_decimals: 0
+        # --- CmdC3 (power factor) ---
+        - name: "Inverter power factor"      # 0xC301, 0..1 (0 idle, ~0.63 DHW, ~0.86 heating)
+          message: 0xC301
+          accuracy_decimals: 2
+          icon: "mdi:sine-wave"
+          entity_category: diagnostic
+
+      # --- Not fed on this NonNASA heat pump; keep commented ---
+      # outdoor_operation_odu_mode / outdoor_operation_heatcool text sensors are NASA-only
+      # (messages 0x8001/0x8003); the NonNASA CmdC0 op mode is exposed as 0xC001 above instead:
+      # outdoor_operation_odu_mode:
+      #   name: "ODU Mode"
+      # outdoor_operation_heatcool:
+      #   name: "ODU Heat/Cool"

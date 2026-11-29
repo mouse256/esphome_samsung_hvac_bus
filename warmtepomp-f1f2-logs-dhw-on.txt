@@ -1,0 +1,2281 @@
+INFO ESPHome 2026.10.0
+INFO Loaded validated config cache for warmtepomp-f1f2.yaml, skipping validation.
+INFO Starting log output from 192.168.6.249 using esphome API
+INFO Successfully resolved warmtepomp-f1f2 @ 192.168.6.249 in 0.000s
+INFO Successfully connected to warmtepomp-f1f2 @ 192.168.6.249 in 0.096s
+INFO Successful handshake with warmtepomp-f1f2 @ 192.168.6.249 in 0.236s
+[20:30:24.318][I][app:164]: ESPHome version 2026.10.0 compiled on 2026-11-18 21:49:15 +0000
+[20:30:24.319][I][app:171]: ESP32 Chip: ESP32 rev1.1, 2 core(s)
+[20:30:24.319][W][app:189]: Set flash_chip: gd under esp32 > framework > advanced to save IRAM
+[20:30:24.319][W][app:228]: Bootloader supports SRAM1 as IRAM (+40KB). Set sram1_as_iram: true under esp32 > framework > advanced
+[20:30:24.324][C][logger:218]: Logger:
+[20:30:24.324][C][logger:218]:   Max Level: DEBUG
+[20:30:24.324][C][logger:218]:   Initial Level: DEBUG
+[20:30:24.349][C][logger:225]:   Log Baud Rate: 115200
+[20:30:24.349][C][logger:225]:   Hardware UART: UART0
+[20:30:24.350][C][logger:234]:   Task Log Buffer Size: 768 bytes
+[20:30:24.350][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000a8d6}
+[20:30:24.368][C][uart:349]: UART Bus 1:
+[20:30:24.375][C][uart:131]:   TX Pin: GPIO19
+[20:30:24.375][C][uart:131]:   RX Pin: GPIO22
+[20:30:24.375][C][uart:354]:   RX Buffer Size: 256
+[20:30:24.375][C][uart:354]:   RX Full Threshold: 7
+[20:30:24.375][C][uart:354]:   RX Timeout: 2
+[20:30:24.379][C][uart:366]:   Baud Rate: 9600 baud
+[20:30:24.379][C][uart:366]:   Data Bits: 8
+[20:30:24.379][C][uart:366]:   Parity: EVEN
+[20:30:24.379][C][uart:366]:   Stop bits: 1
+[20:30:24.379][C][uart:366]:   Clock Source: APB
+[20:30:24.379][C][uart:366]:   Wake on data RX: ENABLED
+[20:30:24.379][C][samsung_ac:091]: Samsung_AC:
+[20:30:24.398][C][network:050]: Network:
+[20:30:24.398][C][network:050]:   TCP send buffer: 5760 bytes
+[20:30:24.415][C][captive_portal:162]: Captive Portal:
+[20:30:24.452][C][wifi:1688]: WiFi:
+[20:30:24.452][C][wifi:1688]:   Local MAC: C8:85:41:43:FB:FC
+[20:30:24.452][C][wifi:1688]:   Connected: YES
+[20:30:24.452][C][wifi:1392]:   IP Address: 192.168.6.249
+[20:30:24.453][C][wifi:1403]:   SSID: 'billiet-iot'
+[20:30:24.453][C][wifi:1403]:   BSSID: 96:30:66:46:9C:8B
+[20:30:24.453][C][wifi:1403]:   Hostname: 'warmtepomp-f1f2'
+[20:30:24.453][C][wifi:1403]:   Signal strength: -59 dB ▂▄▆█
+[20:30:24.453][C][wifi:1403]:   Channel: 1
+[20:30:24.453][C][wifi:1403]:   Subnet: 255.255.255.0
+[20:30:24.453][C][wifi:1403]:   Gateway: 192.168.6.1
+[20:30:24.453][C][wifi:1403]:   DNS1: 192.168.6.1
+[20:30:24.453][C][wifi:1403]:   DNS2: 0.0.0.0
+[20:30:24.469][C][esphome.ota:129]: Over-The-Air updates:
+[20:30:24.469][C][esphome.ota:129]:   Address: warmtepomp-f1f2.local:3232
+[20:30:24.469][C][esphome.ota:129]:   Version: 2
+[20:30:24.469][C][esphome.ota:129]:   Encryption: offered, plaintext accepted
+[20:30:24.470][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:24.470][C][safe_mode:058]: Safe Mode:
+[20:30:24.470][C][safe_mode:058]:   Successful after: 60s
+[20:30:24.470][C][safe_mode:058]:   Invoke after: 10 attempts
+[20:30:24.470][C][safe_mode:058]:   Duration: 300s
+[20:30:24.470][C][safe_mode:079]:   Bootloader rollback: supported
+[20:30:24.506][C][web_server.ota:256]: Web Server OTA
+[20:30:24.506][C][api:368]: Server:
+[20:30:24.506][C][api:368]:   Address: warmtepomp-f1f2.local:6053
+[20:30:24.506][C][api:368]:   Listen backlog: 4
+[20:30:24.506][C][api:368]:   Max connections: 5
+[20:30:24.507][C][api:375]:   Noise encryption: YES
+[20:30:24.507][C][mdns:324]: mDNS:
+[20:30:24.507][C][mdns:324]:   Hostname: warmtepomp-f1f2
+[20:30:24.511][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:30:24.569][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f701b9021366}
+[20:30:24.756][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:24.880][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000011bc}
+[20:30:25.010][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:25.079][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:30:25.103][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c001c401b3fc}
+[20:30:25.329][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:25.456][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:30:25.576][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:25.643][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:30:25.667][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1007f900010000003a}
+[20:30:25.883][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:26.011][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:30:26.140][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:26.239][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004160000007c}
+[20:30:26.273][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000500000000ef}
+[20:30:26.466][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:26.599][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000047a}
+[20:30:26.724][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:26.785][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:30:26.807][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:26.812][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:26.888][S][sensor]: 'Outdoor error code' >> 0 
+[20:30:26.888][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:30:26.888][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:30:26.888][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:30:26.888][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:26.889][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:26.889][S][number]: 'Target temperature' >> 30.00
+[20:30:26.889][S][climate]: 'Warmtepomp climate' >>
+[20:30:26.889][S][climate]:   Mode: OFF
+[20:30:26.889][S][climate]:   Fan Mode: ON
+[20:30:26.889][S][climate]:   Custom Fan Mode: Turbo
+[20:30:26.889][S][climate]:   Current Temperature: 20.00°C
+[20:30:26.889][S][climate]:   Target Temperature: 30.00°C
+[20:30:26.890][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:26.890][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:27.036][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:27.160][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:30:27.290][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:27.358][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:30:27.381][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:27.596][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:27.726][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:30:27.853][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:27.930][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:300.000000; inverter_power[W]:180.000000}}
+[20:30:27.950][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:28.161][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:28.290][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:1303000800000001a7}
+[20:30:28.420][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:28.484][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009600011d000049}
+[20:30:28.495][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f701b9021366}
+[20:30:28.715][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:28.843][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000876}
+[20:30:28.975][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:29.042][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:30:29.070][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c001c401b3fd}
+[20:30:29.290][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:29.418][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ba6}
+[20:30:29.539][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:29.607][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:286d877d80743d004b}
+[20:30:29.633][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1108030019000000d6}
+[20:30:29.845][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:29.979][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000a8d6}
+[20:30:30.102][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:30.160][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:30:30.188][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000600000001ed}
+[20:30:30.272][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:30:30.430][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:30.559][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:30.611][D][samsung_ac:905]: Sending controller registration request...
+[20:30:30.696][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:30.744][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:30:30.770][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:30.781][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:30.882][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:30.883][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:30.883][S][number]: 'Target temperature' >> 30.00
+[20:30:30.883][S][climate]: 'Warmtepomp climate' >>
+[20:30:30.883][S][climate]:   Mode: OFF
+[20:30:30.883][S][climate]:   Fan Mode: ON
+[20:30:30.883][S][climate]:   Custom Fan Mode: Turbo
+[20:30:30.883][S][climate]:   Current Temperature: 20.00°C
+[20:30:30.883][S][climate]:   Target Temperature: 30.00°C
+[20:30:30.884][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:30.884][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:31.003][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:31.123][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000010bd}
+[20:30:31.256][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:31.319][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:30:31.347][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:31.561][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:31.687][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000116f}
+[20:30:31.822][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:31.886][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:30:31.925][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:32.129][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:32.251][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000136d}
+[20:30:32.382][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:32.436][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:30:32.453][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f701b9021267}
+[20:30:32.678][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:32.806][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000013be}
+[20:30:32.938][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:33.003][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:30:33.034][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c001c401b1fe}
+[20:30:33.257][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:33.382][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:1303000200000001ad}
+[20:30:33.501][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:33.570][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:30:33.594][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1208040023000000e8}
+[20:30:33.808][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:33.938][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:34.074][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:34.125][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:30:34.148][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000700000000ed}
+[20:30:34.394][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:34.521][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000678}
+[20:30:34.650][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:34.708][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:30:34.735][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:34.741][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:34.836][W][samsung_ac:027]: update
+[20:30:34.842][D][device_state_tracker:046]: No change in value for device: 00
+[20:30:34.843][C][samsung_ac:057]: Configured devices: 00, c8
+[20:30:34.843][C][samsung_ac:069]: Discovered devices:
+[20:30:34.846][C][samsung_ac:070]:   Outdoor: c8
+[20:30:34.846][C][samsung_ac:071]:   Indoor:  00
+[20:30:34.852][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:34.852][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:34.852][S][number]: 'Target temperature' >> 30.00
+[20:30:34.853][S][climate]: 'Warmtepomp climate' >>
+[20:30:34.853][S][climate]:   Mode: OFF
+[20:30:34.853][S][climate]:   Fan Mode: ON
+[20:30:34.853][S][climate]:   Custom Fan Mode: Turbo
+[20:30:34.853][S][climate]:   Current Temperature: 20.00°C
+[20:30:34.853][S][climate]:   Target Temperature: 30.00°C
+[20:30:34.853][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:34.853][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:34.957][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:35.088][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:1303000700000004ad}
+[20:30:35.214][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:35.284][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004160000007c}
+[20:30:35.311][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:35.529][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:35.651][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:30:35.779][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:35.850][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:30:35.872][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:35.960][S][sensor]: 'Outdoor error code' >> 0 
+[20:30:35.960][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:30:35.960][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:30:35.960][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:30:36.087][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:36.214][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000aa7}
+[20:30:36.346][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:36.394][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:30:36.419][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f701b9021267}
+[20:30:36.641][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:36.771][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000aa7}
+[20:30:36.899][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:36.970][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:304.000000; inverter_power[W]:182.400009}}
+[20:30:36.992][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c001c301b3fb}
+[20:30:37.216][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:37.351][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:37.464][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:37.534][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009800011e000044}
+[20:30:37.562][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:13080d0012000000d1}
+[20:30:37.771][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:37.900][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:38.033][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:38.087][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:30:38.113][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000008007e00ff63}
+[20:30:38.356][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:38.484][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:38.613][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:38.683][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:296e877d80743d0049}
+[20:30:38.698][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:38.703][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:38.805][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:38.805][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:38.805][S][number]: 'Target temperature' >> 30.00
+[20:30:38.806][S][climate]: 'Warmtepomp climate' >>
+[20:30:38.806][S][climate]:   Mode: OFF
+[20:30:38.806][S][climate]:   Fan Mode: ON
+[20:30:38.806][S][climate]:   Custom Fan Mode: Turbo
+[20:30:38.806][S][climate]:   Current Temperature: 20.00°C
+[20:30:38.806][S][climate]:   Target Temperature: 30.00°C
+[20:30:38.806][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:38.806][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:38.922][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:39.051][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:30:39.178][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:39.248][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:30:39.273][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:39.357][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:30:39.485][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:39.612][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:30:39.742][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:39.812][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:30:39.837][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:40.050][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:40.179][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000017f}
+[20:30:40.308][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:40.354][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:30:40.383][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f701b9021065}
+[20:30:40.604][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:40.628][D][samsung_ac:905]: Sending controller registration request...
+[20:30:40.734][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000017f}
+[20:30:40.862][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:40.935][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:30:40.955][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c201c301b3f8}
+[20:30:41.179][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:41.308][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:41.428][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:41.496][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:30:41.520][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:14080e0010000000d7}
+[20:30:41.742][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:41.864][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000004a9}
+[20:30:41.993][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:42.049][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:30:42.077][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000000161af5d1c2}
+[20:30:42.318][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:42.446][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000008a5}
+[20:30:42.577][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:42.636][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:30:42.661][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:42.666][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:42.781][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:42.781][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:42.781][S][number]: 'Target temperature' >> 30.00
+[20:30:42.781][S][climate]: 'Warmtepomp climate' >>
+[20:30:42.781][S][climate]:   Mode: OFF
+[20:30:42.781][S][climate]:   Fan Mode: ON
+[20:30:42.781][S][climate]:   Custom Fan Mode: Turbo
+[20:30:42.781][S][climate]:   Current Temperature: 20.00°C
+[20:30:42.781][S][climate]:   Target Temperature: 30.00°C
+[20:30:42.782][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:42.782][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:42.884][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:43.012][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:43.141][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:43.210][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:30:43.238][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:43.450][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:43.581][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:30:43.706][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:43.774][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:30:43.806][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:44.012][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:44.142][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:44.271][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:44.318][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004160000007c}
+[20:30:44.344][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b9021268}
+[20:30:44.572][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:44.695][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ca1}
+[20:30:44.828][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:44.895][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:30:44.919][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c001c401b3fd}
+[20:30:45.004][S][sensor]: 'Outdoor error code' >> 0 
+[20:30:45.004][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:30:45.004][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:30:45.005][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:30:45.142][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:45.270][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000fa2}
+[20:30:45.390][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:45.459][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:30:45.484][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1508170012000000cd}
+[20:30:45.697][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:45.825][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000f71}
+[20:30:45.955][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:46.015][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:298.000000; inverter_power[W]:178.800003}}
+[20:30:46.039][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000001101e1225d2}
+[20:30:46.282][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:46.413][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000136d}
+[20:30:46.539][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:46.596][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009800011f000045}
+[20:30:46.625][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:46.625][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:46.730][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:46.730][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:46.730][S][number]: 'Target temperature' >> 30.00
+[20:30:46.730][S][climate]: 'Warmtepomp climate' >>
+[20:30:46.730][S][climate]:   Mode: OFF
+[20:30:46.730][S][climate]:   Fan Mode: ON
+[20:30:46.730][S][climate]:   Custom Fan Mode: Turbo
+[20:30:46.730][S][climate]:   Current Temperature: 20.00°C
+[20:30:46.730][S][climate]:   Target Temperature: 30.00°C
+[20:30:46.731][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:46.731][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:46.849][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:46.977][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:47.105][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:47.172][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:30:47.197][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:47.410][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:47.540][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:30:47.671][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:47.737][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:2a64877d80743d0040}
+[20:30:47.761][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:47.975][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:48.107][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:48.234][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:48.296][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:60°C; ou_condenser_mid_temp:5°C}}
+[20:30:48.308][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f701b9021267}
+[20:30:48.393][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:30:48.531][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:48.658][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000037d}
+[20:30:48.788][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:48.858][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:30:48.881][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019d01c201c301b4fc}
+[20:30:49.109][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:49.233][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000006ab}
+[20:30:49.353][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:49.424][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:30:49.448][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1608180011000000c2}
+[20:30:49.661][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:49.788][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000006ab}
+[20:30:49.918][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:49.975][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:30:50.001][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:030000021b1e1000fd}
+[20:30:50.256][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:50.373][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:30:50.503][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:50.561][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:30:50.587][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:50.593][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:50.640][D][samsung_ac:905]: Sending controller registration request...
+[20:30:50.696][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:50.696][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:50.696][S][number]: 'Target temperature' >> 30.00
+[20:30:50.697][S][climate]: 'Warmtepomp climate' >>
+[20:30:50.697][S][climate]:   Mode: OFF
+[20:30:50.697][S][climate]:   Fan Mode: ON
+[20:30:50.697][S][climate]:   Custom Fan Mode: Turbo
+[20:30:50.697][S][climate]:   Current Temperature: 20.00°C
+[20:30:50.697][S][climate]:   Target Temperature: 30.00°C
+[20:30:50.697][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:50.697][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:50.809][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:50.937][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ba6}
+[20:30:51.073][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:51.137][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:30:51.160][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:51.380][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:51.501][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:30:51.635][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:51.702][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:30:51.725][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:51.938][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:52.067][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:52.200][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:52.244][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:30:52.272][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b9021268}
+[20:30:52.494][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:52.675][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000e70}
+[20:30:52.756][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:52.822][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:30:52.844][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c201c401b3ff}
+[20:30:53.068][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:53.196][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000011bc}
+[20:30:53.328][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:53.384][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004160000007c}
+[20:30:53.409][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1708210001000000ea}
+[20:30:53.623][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:53.751][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:53.880][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:53.940][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:30:53.965][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000300000000e9}
+[20:30:54.049][S][sensor]: 'Outdoor error code' >> 0 
+[20:30:54.050][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:30:54.050][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:30:54.050][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:30:54.210][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:54.335][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000017f}
+[20:30:54.465][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:54.524][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:30:54.555][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:54.558][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:54.662][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:54.662][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:54.663][S][number]: 'Target temperature' >> 30.00
+[20:30:54.663][S][climate]: 'Warmtepomp climate' >>
+[20:30:54.663][S][climate]:   Mode: OFF
+[20:30:54.663][S][climate]:   Fan Mode: ON
+[20:30:54.663][S][climate]:   Custom Fan Mode: Turbo
+[20:30:54.663][S][climate]:   Current Temperature: 20.00°C
+[20:30:54.663][S][climate]:   Target Temperature: 30.00°C
+[20:30:54.663][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:54.664][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:54.775][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:54.933][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000057b}
+[20:30:55.033][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:55.100][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:304.000000; inverter_power[W]:182.400009}}
+[20:30:55.123][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:55.336][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:55.466][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:55.600][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:55.663][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009800011d000047}
+[20:30:55.687][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:55.901][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:56.030][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:56.159][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:56.210][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:30:56.232][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b9021268}
+[20:30:56.458][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:56.584][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000005a8}
+[20:30:56.722][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:56.786][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:2b5a877d80743d007f}
+[20:30:56.809][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c301c501b1c3}
+[20:30:57.032][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:57.160][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:57.279][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:57.351][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:30:57.371][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:18082b0001000000ef}
+[20:30:57.456][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:30:57.584][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:57.715][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000876}
+[20:30:57.843][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:57.903][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:30:57.934][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000400000000ee}
+[20:30:58.171][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:58.303][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:58.428][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:58.485][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:30:58.511][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:30:58.515][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:30:58.618][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:30:58.618][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:30:58.618][S][number]: 'Target temperature' >> 30.00
+[20:30:58.619][S][climate]: 'Warmtepomp climate' >>
+[20:30:58.619][S][climate]:   Mode: OFF
+[20:30:58.619][S][climate]:   Fan Mode: ON
+[20:30:58.619][S][climate]:   Custom Fan Mode: Turbo
+[20:30:58.619][S][climate]:   Current Temperature: 20.00°C
+[20:30:58.619][S][climate]:   Target Temperature: 30.00°C
+[20:30:58.619][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:30:58.619][S][select]: 'Warmtepomp mode' >> Auto
+[20:30:58.735][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:58.863][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000a8d6}
+[20:30:58.992][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:59.062][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:30:59.087][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:30:59.300][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:59.428][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:30:59.559][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:30:59.627][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:30:59.652][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:30:59.866][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:30:59.994][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000010bd}
+[20:31:00.124][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:00.169][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:31:00.196][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f701b9021065}
+[20:31:00.419][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:00.548][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:00.664][D][samsung_ac:905]: Sending controller registration request...
+[20:31:00.744][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:31:00.769][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c001c501b3c2}
+[20:31:00.994][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:01.122][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000136d}
+[20:31:01.242][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:01.316][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:31:01.337][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:19082c0000000000e8}
+[20:31:01.557][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:01.682][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000013be}
+[20:31:01.806][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:01.867][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:31:01.890][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000500000000ef}
+[20:31:02.136][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:02.262][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:dc02004440000088ec}
+[20:31:02.391][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:02.449][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004160000007c}
+[20:31:02.474][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:02.477][I][samsung_ac:971]: Cmd20 received: src=00, wind_direction=31, target_temp=30°C, power=0, mode=0, fanspeed=7
+[20:31:02.483][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:02.587][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:02.587][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:02.587][S][number]: 'Target temperature' >> 30.00
+[20:31:02.588][S][climate]: 'Warmtepomp climate' >>
+[20:31:02.588][S][climate]:   Mode: OFF
+[20:31:02.588][S][climate]:   Fan Mode: ON
+[20:31:02.588][S][climate]:   Custom Fan Mode: Turbo
+[20:31:02.588][S][climate]:   Current Temperature: 20.00°C
+[20:31:02.588][S][climate]:   Target Temperature: 30.00°C
+[20:31:02.588][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:02.588][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:02.699][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:02.833][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:02.955][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:03.025][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:31:03.056][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:03.137][S][sensor]: 'Outdoor error code' >> 0 
+[20:31:03.138][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:31:03.138][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:31:03.138][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:31:03.264][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:03.390][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000005a8}
+[20:31:03.520][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:03.589][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:31:03.614][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:03.829][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:03.957][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000779}
+[20:31:04.085][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:04.137][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:300.000000; inverter_power[W]:180.000000}}
+[20:31:04.162][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba021069}
+[20:31:04.385][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:04.510][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000007aa}
+[20:31:04.641][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:04.710][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009600011e00004a}
+[20:31:04.733][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c001c401b4fa}
+[20:31:04.837][W][samsung_ac:027]: update
+[20:31:04.845][D][device_state_tracker:046]: No change in value for device: 00
+[20:31:04.845][C][samsung_ac:057]: Configured devices: 00, c8
+[20:31:04.845][C][samsung_ac:069]: Discovered devices:
+[20:31:04.846][C][samsung_ac:070]:   Outdoor: c8
+[20:31:04.850][C][samsung_ac:071]:   Indoor:  00
+[20:31:04.957][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:05.085][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000aa7}
+[20:31:05.205][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:05.274][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:31:05.311][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1a0bc3000100000006}
+[20:31:05.512][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:05.639][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000a74}
+[20:31:05.771][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:05.829][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:2c2a877d80743d0008}
+[20:31:05.905][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000600000001ed}
+[20:31:06.097][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:06.228][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:06.354][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:06.416][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:31:06.438][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:06.444][I][samsung_ac:971]: Cmd20 received: src=00, wind_direction=31, target_temp=30°C, power=0, mode=0, fanspeed=7
+[20:31:06.447][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:06.520][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:31:06.520][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:06.520][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:31:06.520][S][number]: 'Target temperature' >> 30.00
+[20:31:06.521][S][climate]: 'Warmtepomp climate' >>
+[20:31:06.521][S][climate]:   Mode: OFF
+[20:31:06.521][S][climate]:   Fan Mode: ON
+[20:31:06.521][S][climate]:   Custom Fan Mode: Turbo
+[20:31:06.521][S][climate]:   Current Temperature: 20.00°C
+[20:31:06.521][S][climate]:   Target Temperature: 30.00°C
+[20:31:06.521][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:06.521][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:06.661][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:06.789][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000fa2}
+[20:31:06.919][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:06.989][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:31:07.013][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:07.226][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:07.360][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:31:07.484][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:07.560][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:31:07.576][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:07.790][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:07.918][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000012bf}
+[20:31:08.048][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:08.097][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:31:08.122][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b902106a}
+[20:31:08.345][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:08.481][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000126c}
+[20:31:08.603][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:08.671][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:31:08.700][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c001c401b3fd}
+[20:31:08.920][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:09.049][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:09.167][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:09.237][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:31:09.261][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1b0bcd003100000039}
+[20:31:09.474][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:09.608][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:09.735][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:09.790][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:31:09.815][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000700000000ed}
+[20:31:10.070][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:10.190][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000057b}
+[20:31:10.324][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:10.377][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:31:10.402][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:10.403][I][samsung_ac:971]: Cmd20 received: src=00, wind_direction=31, target_temp=30°C, power=0, mode=0, fanspeed=7
+[20:31:10.414][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:10.510][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:10.511][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:10.511][S][number]: 'Target temperature' >> 30.00
+[20:31:10.511][S][climate]: 'Warmtepomp climate' >>
+[20:31:10.511][S][climate]:   Mode: OFF
+[20:31:10.511][S][climate]:   Fan Mode: ON
+[20:31:10.511][S][climate]:   Custom Fan Mode: Turbo
+[20:31:10.511][S][climate]:   Current Temperature: 20.00°C
+[20:31:10.511][S][climate]:   Target Temperature: 30.00°C
+[20:31:10.512][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:10.512][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:10.632][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:10.675][D][samsung_ac:905]: Sending controller registration request...
+[20:31:10.752][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000006ab}
+[20:31:10.885][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:10.955][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:31:10.975][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:11.188][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:11.317][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000779}
+[20:31:11.451][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:11.515][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004160000007c}
+[20:31:11.540][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:11.771][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:11.882][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:12.011][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:12.069][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:31:12.090][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b902106a}
+[20:31:12.170][S][sensor]: 'Outdoor error code' >> 0 
+[20:31:12.170][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:31:12.171][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:31:12.171][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:31:12.308][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:12.461][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000009a4}
+[20:31:12.580][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:12.634][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:31:12.661][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c201c401b3ff}
+[20:31:12.888][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:13.015][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:d302000e0000004425}
+[20:31:13.130][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:13.202][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:298.000000; inverter_power[W]:178.800003}}
+[20:31:13.226][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1c0bce00020000000e}
+[20:31:13.439][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:13.566][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ca1}
+[20:31:13.707][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:13.752][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009500011e000049}
+[20:31:13.781][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000008007e00ff63}
+[20:31:14.022][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:14.153][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000010bd}
+[20:31:14.280][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:14.338][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:31:14.362][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:14.369][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:14.469][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:14.470][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:14.470][S][number]: 'Target temperature' >> 30.00
+[20:31:14.470][S][climate]: 'Warmtepomp climate' >>
+[20:31:14.470][S][climate]:   Mode: OFF
+[20:31:14.470][S][climate]:   Fan Mode: ON
+[20:31:14.470][S][climate]:   Custom Fan Mode: Turbo
+[20:31:14.470][S][climate]:   Current Temperature: 20.00°C
+[20:31:14.470][S][climate]:   Target Temperature: 30.00°C
+[20:31:14.471][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:14.471][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:14.589][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:14.728][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:14.844][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:14.913][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:2d4c877d80743d006f}
+[20:31:14.939][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:15.151][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:15.280][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:31:15.420][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:15.479][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:31:15.503][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:15.589][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:31:15.718][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:15.845][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:15.974][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:16.022][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:31:16.047][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b902106a}
+[20:31:16.273][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:16.400][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:31:16.532][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:16.639][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:31:16.674][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c001c501b3fd}
+[20:31:16.847][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:16.981][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000037d}
+[20:31:17.096][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:17.162][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:31:17.189][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1d0bcf000500000009}
+[20:31:17.401][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:17.529][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:17.661][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:17.718][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:31:17.741][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000000161af5d1c2}
+[20:31:17.991][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:18.114][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:18.243][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:18.316][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:31:18.328][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:18.332][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:18.432][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:18.433][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:18.433][S][number]: 'Target temperature' >> 30.00
+[20:31:18.433][S][climate]: 'Warmtepomp climate' >>
+[20:31:18.433][S][climate]:   Mode: OFF
+[20:31:18.433][S][climate]:   Fan Mode: ON
+[20:31:18.433][S][climate]:   Custom Fan Mode: Turbo
+[20:31:18.433][S][climate]:   Current Temperature: 20.00°C
+[20:31:18.433][S][climate]:   Target Temperature: 30.00°C
+[20:31:18.434][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:18.434][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:18.550][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:18.679][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000876}
+[20:31:18.807][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:18.879][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:31:18.902][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:19.138][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:19.243][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:19.372][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:19.445][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:31:19.467][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:19.679][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:19.809][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ba6}
+[20:31:19.937][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:19.987][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:31:20.011][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba021069}
+[20:31:20.234][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:20.365][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ba6}
+[20:31:20.492][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:20.564][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004170000007d}
+[20:31:20.585][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b3fe}
+[20:31:20.702][D][samsung_ac:905]: Sending controller registration request...
+[20:31:20.809][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:20.938][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000e70}
+[20:31:21.057][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:21.125][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:31:21.149][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1e0bd0000500000015}
+[20:31:21.236][S][sensor]: 'Outdoor error code' >> 0 
+[20:31:21.236][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:31:21.237][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:31:21.237][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:31:21.365][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:21.493][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000e70}
+[20:31:21.623][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:21.680][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:31:21.703][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000001101e1225d2}
+[20:31:21.950][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:22.076][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000012bf}
+[20:31:22.206][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:22.268][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:302.000000; inverter_power[W]:181.200012}}
+[20:31:22.289][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:22.297][I][samsung_ac:971]: Cmd20 received: src=00, wind_direction=31, target_temp=30°C, power=0, mode=0, fanspeed=7
+[20:31:22.307][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:22.409][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:22.409][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:31:22.409][S][number]: 'Target temperature' >> 30.00
+[20:31:22.409][S][climate]: 'Warmtepomp climate' >>
+[20:31:22.409][S][climate]:   Mode: OFF
+[20:31:22.409][S][climate]:   Fan Mode: ON
+[20:31:22.409][S][climate]:   Custom Fan Mode: Turbo
+[20:31:22.409][S][climate]:   Current Temperature: 20.00°C
+[20:31:22.409][S][climate]:   Target Temperature: 30.00°C
+[20:31:22.410][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:22.410][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:22.550][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:22.641][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000013be}
+[20:31:22.770][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:22.840][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009700011f00004a}
+[20:31:22.864][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:23.077][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:23.214][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:d3020000003000441b}
+[20:31:23.335][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:23.403][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:31:23.432][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:23.642][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:23.773][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000a8d6}
+[20:31:23.903][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:23.949][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:2e00877d80743d0020}
+[20:31:23.975][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b9021268}
+[20:31:24.197][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:24.326][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:24.456][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:24.576][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:31:24.576][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c201c501b3fe}
+[20:31:24.632][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:31:24.771][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:24.900][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:25.022][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:25.089][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:31:25.112][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:1f0bd1003c0000002c}
+[20:31:25.326][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:25.454][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000005a8}
+[20:31:25.585][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:25.649][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:31:25.670][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:030000021b1e1000fd}
+[20:31:25.913][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:26.040][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000009a4}
+[20:31:26.169][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:26.229][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:31:26.252][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:26.254][I][samsung_ac:971]: Cmd20 received: src=00, wind_direction=31, target_temp=30°C, power=0, mode=0, fanspeed=7
+[20:31:26.261][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:26.362][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:26.362][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:26.363][S][number]: 'Target temperature' >> 30.00
+[20:31:26.363][S][climate]: 'Warmtepomp climate' >>
+[20:31:26.363][S][climate]:   Mode: OFF
+[20:31:26.363][S][climate]:   Fan Mode: ON
+[20:31:26.363][S][climate]:   Custom Fan Mode: Turbo
+[20:31:26.363][S][climate]:   Current Temperature: 20.00°C
+[20:31:26.363][S][climate]:   Target Temperature: 30.00°C
+[20:31:26.363][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:26.364][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:26.476][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:26.608][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:26.739][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:26.812][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:31:26.828][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:27.040][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:27.168][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000b75}
+[20:31:27.297][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:27.368][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:31:27.392][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:27.605][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:27.734][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000da0}
+[20:31:27.863][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:27.911][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:31:27.938][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba021069}
+[20:31:28.160][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:28.290][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:28.418][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:28.487][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:31:28.511][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b4f9}
+[20:31:28.735][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:28.862][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:28.984][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:29.052][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:31:29.096][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:200bd2000500000029}
+[20:31:29.289][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:29.419][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:29.547][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:29.606][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004170000007d}
+[20:31:29.630][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000300000000e9}
+[20:31:29.919][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:30.002][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000000ad}
+[20:31:30.131][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:30.191][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:31:30.218][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:30.218][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:30.305][S][sensor]: 'Outdoor error code' >> 0 
+[20:31:30.305][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:31:30.305][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:31:30.305][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:31:30.305][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:30.306][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:30.306][S][number]: 'Target temperature' >> 30.00
+[20:31:30.306][S][climate]: 'Warmtepomp climate' >>
+[20:31:30.306][S][climate]:   Mode: OFF
+[20:31:30.306][S][climate]:   Fan Mode: ON
+[20:31:30.306][S][climate]:   Custom Fan Mode: Turbo
+[20:31:30.306][S][climate]:   Current Temperature: 20.00°C
+[20:31:30.306][S][climate]:   Target Temperature: 30.00°C
+[20:31:30.307][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:30.307][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:30.440][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:30.568][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000017f}
+[20:31:30.702][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:30.721][D][samsung_ac:905]: Sending controller registration request...
+[20:31:30.766][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:31:30.790][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:31.009][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:31.133][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:31:31.262][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:31.331][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:304.000000; inverter_power[W]:182.400009}}
+[20:31:31.355][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:31.570][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:31.697][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:31.829][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:31.873][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009800011d000047}
+[20:31:31.898][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba021069}
+[20:31:32.123][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:32.252][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:32.381][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:32.451][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:31:32.476][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b3fe}
+[20:31:32.698][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:32.826][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:32.944][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:33.015][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:2f40877d80743d0061}
+[20:31:33.039][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:210bd7000000000028}
+[20:31:33.264][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:33.381][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:33.510][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:33.570][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:31:33.594][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000400000000ee}
+[20:31:33.678][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:31:33.841][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:33.968][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ba6}
+[20:31:34.094][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:34.152][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:31:34.184][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:34.187][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:34.288][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:34.288][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:34.289][S][number]: 'Target temperature' >> 30.00
+[20:31:34.289][S][climate]: 'Warmtepomp climate' >>
+[20:31:34.289][S][climate]:   Mode: OFF
+[20:31:34.289][S][climate]:   Fan Mode: ON
+[20:31:34.289][S][climate]:   Custom Fan Mode: Turbo
+[20:31:34.289][S][climate]:   Current Temperature: 20.00°C
+[20:31:34.289][S][climate]:   Target Temperature: 30.00°C
+[20:31:34.290][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:34.290][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:34.402][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:34.530][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000c72}
+[20:31:34.661][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:34.728][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:31:34.755][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:34.837][W][samsung_ac:027]: update
+[20:31:34.841][D][device_state_tracker:046]: No change in value for device: 00
+[20:31:34.841][C][samsung_ac:057]: Configured devices: 00, c8
+[20:31:34.846][C][samsung_ac:069]: Discovered devices:
+[20:31:34.846][C][samsung_ac:070]:   Outdoor: c8
+[20:31:34.851][C][samsung_ac:071]:   Indoor:  00
+[20:31:34.970][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:35.094][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000da0}
+[20:31:35.229][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:35.292][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:31:35.318][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:35.532][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:35.659][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000fa2}
+[20:31:35.789][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:35.837][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:31:35.862][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba021069}
+[20:31:36.089][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:36.216][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000fa2}
+[20:31:36.343][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:36.426][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:31:36.444][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c301c301b6c2}
+[20:31:36.660][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:36.795][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:36.912][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:36.978][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:31:37.002][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:220bd8001400000030}
+[20:31:37.215][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:37.345][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000126c}
+[20:31:37.473][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:37.532][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:31:37.563][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000500000000ef}
+[20:31:37.801][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:37.929][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:38.058][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:38.118][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:31:38.141][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:53°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:38.145][I][samsung_ac:971]: Cmd20 received: src=00, wind_direction=31, target_temp=30°C, power=0, mode=0, fanspeed=7
+[20:31:38.149][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:38.253][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:38.253][S][sensor]: 'Indoor EVA out temperature' >> 53.0 °C
+[20:31:38.254][S][number]: 'Target temperature' >> 30.00
+[20:31:38.254][S][climate]: 'Warmtepomp climate' >>
+[20:31:38.254][S][climate]:   Mode: OFF
+[20:31:38.254][S][climate]:   Fan Mode: ON
+[20:31:38.254][S][climate]:   Custom Fan Mode: Turbo
+[20:31:38.254][S][climate]:   Current Temperature: 20.00°C
+[20:31:38.254][S][climate]:   Target Temperature: 30.00°C
+[20:31:38.255][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:38.255][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:38.365][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:38.492][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000003ae}
+[20:31:38.622][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:38.691][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004170000007d}
+[20:31:38.717][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:38.939][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:39.057][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:31:39.187][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:39.260][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:31:39.280][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:39.367][S][sensor]: 'Outdoor error code' >> 0 
+[20:31:39.367][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:31:39.367][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:31:39.367][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:31:39.510][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:39.622][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:39.751][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:39.801][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:31:39.828][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b902106a}
+[20:31:40.055][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:40.178][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:40.311][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:40.377][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:306.000000; inverter_power[W]:183.600006}}
+[20:31:40.402][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c301c401b3ff}
+[20:31:40.624][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:40.740][D][samsung_ac:905]: Sending controller registration request...
+[20:31:40.873][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:40.945][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009900011f000044}
+[20:31:40.964][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:230bd9000000000024}
+[20:31:41.178][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:41.306][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000009a4}
+[20:31:41.436][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:41.495][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:31:41.518][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000600000001ed}
+[20:31:41.764][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:41.892][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:42.023][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:42.080][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3040877d80743d007e}
+[20:31:42.106][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:42.111][I][samsung_ac:971]: Cmd20 received: src=00, wind_direction=31, target_temp=30°C, power=0, mode=0, fanspeed=7
+[20:31:42.114][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:42.213][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:42.214][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:42.214][S][number]: 'Target temperature' >> 30.00
+[20:31:42.214][S][climate]: 'Warmtepomp climate' >>
+[20:31:42.214][S][climate]:   Mode: OFF
+[20:31:42.214][S][climate]:   Fan Mode: ON
+[20:31:42.214][S][climate]:   Custom Fan Mode: Turbo
+[20:31:42.214][S][climate]:   Current Temperature: 20.00°C
+[20:31:42.214][S][climate]:   Target Temperature: 30.00°C
+[20:31:42.215][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:42.215][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:42.330][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:42.456][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000e70}
+[20:31:42.585][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:42.654][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:31:42.687][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:42.762][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:31:42.893][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:43.022][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000f71}
+[20:31:43.150][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:43.218][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:31:43.243][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:43.458][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:43.591][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000116f}
+[20:31:43.716][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:43.763][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:31:43.790][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801bb021068}
+[20:31:44.015][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:44.141][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000116f}
+[20:31:44.269][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:44.339][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:31:44.365][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c301c401b4f8}
+[20:31:44.586][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:44.714][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:31:44.835][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:44.903][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:31:44.936][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:240bda000a0000002a}
+[20:31:45.142][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:45.270][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:45.399][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:45.461][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:31:45.482][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000700000000ed}
+[20:31:45.726][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:45.861][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:45.985][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:46.043][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:31:46.068][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:46.072][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:46.175][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:46.175][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:46.176][S][number]: 'Target temperature' >> 30.00
+[20:31:46.176][S][climate]: 'Warmtepomp climate' >>
+[20:31:46.176][S][climate]:   Mode: OFF
+[20:31:46.176][S][climate]:   Fan Mode: ON
+[20:31:46.176][S][climate]:   Custom Fan Mode: Turbo
+[20:31:46.176][S][climate]:   Current Temperature: 20.00°C
+[20:31:46.176][S][climate]:   Target Temperature: 30.00°C
+[20:31:46.176][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:46.176][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:46.292][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:46.421][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:46.548][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:46.617][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:31:46.641][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:46.855][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:46.986][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:31:47.113][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:47.189][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:31:47.205][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:47.420][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:47.549][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:fb2b0b00000000187d}
+[20:31:47.682][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:47.726][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004170000007d}
+[20:31:47.754][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801bb021068}
+[20:31:47.976][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:48.110][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000876}
+[20:31:48.233][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:48.305][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:31:48.330][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c201c501b3c0}
+[20:31:48.420][S][sensor]: 'Outdoor error code' >> 0 
+[20:31:48.420][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:31:48.420][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:31:48.421][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:31:48.549][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:48.678][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:dc02004440000088ec}
+[20:31:48.799][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:48.866][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:31:48.890][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:250be100000000001a}
+[20:31:49.104][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:49.237][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000b75}
+[20:31:49.362][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:49.424][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:306.000000; inverter_power[W]:183.600006}}
+[20:31:49.446][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000008007e00ff63}
+[20:31:49.689][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:49.818][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00009804344065a093}
+[20:31:49.954][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:50.011][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009800011f000045}
+[20:31:50.030][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:50.034][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:50.135][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:50.136][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:50.136][S][number]: 'Target temperature' >> 30.00
+[20:31:50.136][S][climate]: 'Warmtepomp climate' >>
+[20:31:50.136][S][climate]:   Mode: OFF
+[20:31:50.136][S][climate]:   Fan Mode: ON
+[20:31:50.136][S][climate]:   Custom Fan Mode: Turbo
+[20:31:50.136][S][climate]:   Current Temperature: 20.00°C
+[20:31:50.136][S][climate]:   Target Temperature: 30.00°C
+[20:31:50.137][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:50.137][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:50.261][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:50.384][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:50.511][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:50.580][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:31:50.606][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:50.757][D][samsung_ac:905]: Sending controller registration request...
+[20:31:50.822][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:50.947][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:31:51.082][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:51.145][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3140877d80743d007f}
+[20:31:51.170][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:51.387][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:51.512][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:51.640][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:51.694][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:31:51.715][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba021069}
+[20:31:51.799][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:31:51.938][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:52.067][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:4000004000a032103c}
+[20:31:52.207][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:52.263][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:31:52.299][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c201c401b1c3}
+[20:31:52.513][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:52.640][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000027c}
+[20:31:52.760][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:52.830][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:31:52.853][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:260be200070000001d}
+[20:31:53.067][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:53.197][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000027c}
+[20:31:53.335][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:53.383][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:31:53.407][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000000161af5d1c2}
+[20:31:53.652][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:53.780][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:53.911][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:53.968][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:31:53.995][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:53.999][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:54.100][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:54.100][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:54.100][S][number]: 'Target temperature' >> 30.00
+[20:31:54.101][S][climate]: 'Warmtepomp climate' >>
+[20:31:54.101][S][climate]:   Mode: OFF
+[20:31:54.101][S][climate]:   Fan Mode: ON
+[20:31:54.101][S][climate]:   Custom Fan Mode: Turbo
+[20:31:54.101][S][climate]:   Current Temperature: 20.00°C
+[20:31:54.101][S][climate]:   Target Temperature: 30.00°C
+[20:31:54.101][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:54.101][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:54.221][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:54.344][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000007aa}
+[20:31:54.474][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:54.543][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:31:54.569][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:54.781][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:54.912][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:4000004000a032103c}
+[20:31:55.039][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:55.108][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:31:55.132][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:55.346][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:55.473][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000a74}
+[20:31:55.627][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:55.708][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:31:55.713][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:31:55.902][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:56.028][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000aa7}
+[20:31:56.158][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:56.226][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:31:56.261][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c501b3ff}
+[20:31:56.475][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:56.613][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000d73}
+[20:31:56.723][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:56.792][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004170000007d}
+[20:31:56.817][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:270be3000e00000014}
+[20:31:57.031][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:57.160][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000d73}
+[20:31:57.292][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:57.347][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:31:57.372][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000001101e1225d2}
+[20:31:57.456][S][sensor]: 'Outdoor error code' >> 0 
+[20:31:57.456][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:31:57.457][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:31:57.457][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:31:57.615][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:57.743][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:57.873][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:57.930][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:31:57.956][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:31:57.962][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:31:58.065][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:31:58.065][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:31:58.065][S][number]: 'Target temperature' >> 30.00
+[20:31:58.065][S][climate]: 'Warmtepomp climate' >>
+[20:31:58.065][S][climate]:   Mode: OFF
+[20:31:58.065][S][climate]:   Fan Mode: ON
+[20:31:58.065][S][climate]:   Custom Fan Mode: Turbo
+[20:31:58.065][S][climate]:   Current Temperature: 20.00°C
+[20:31:58.065][S][climate]:   Target Temperature: 30.00°C
+[20:31:58.066][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:31:58.066][S][select]: 'Warmtepomp mode' >> Auto
+[20:31:58.181][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:58.308][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000126c}
+[20:31:58.437][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:58.509][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.100000; inverter_voltage[VDC]:306.000000; inverter_power[W]:186.660004}}
+[20:31:58.531][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:31:58.744][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:58.873][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:59.001][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:59.073][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009800011e000044}
+[20:31:59.096][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:31:59.313][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:59.438][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:31:59.569][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:31:59.615][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:31:59.640][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba021069}
+[20:31:59.864][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:31:59.992][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000a9d7}
+[20:32:00.121][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:00.194][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3238877d80743d0004}
+[20:32:00.214][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b3fe}
+[20:32:00.438][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:00.569][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:00.686][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:00.754][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:32:00.780][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:280be4004600000054}
+[20:32:00.797][D][samsung_ac:905]: Sending controller registration request...
+[20:32:00.869][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:32:00.994][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:01.123][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:01.250][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:01.308][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:32:01.333][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:030000021b1e1000fd}
+[20:32:01.579][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:01.705][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000008a5}
+[20:32:01.836][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:01.895][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:32:01.921][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:01.935][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:02.027][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:02.027][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:02.027][S][number]: 'Target temperature' >> 30.00
+[20:32:02.028][S][climate]: 'Warmtepomp climate' >>
+[20:32:02.028][S][climate]:   Mode: OFF
+[20:32:02.028][S][climate]:   Fan Mode: ON
+[20:32:02.028][S][climate]:   Custom Fan Mode: Turbo
+[20:32:02.028][S][climate]:   Current Temperature: 20.00°C
+[20:32:02.028][S][climate]:   Target Temperature: 30.00°C
+[20:32:02.028][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:02.028][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:02.143][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:02.273][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000977}
+[20:32:02.400][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:02.469][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:32:02.495][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:02.707][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:02.837][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000a74}
+[20:32:02.965][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:03.037][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:32:03.064][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:03.271][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:03.400][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:03.530][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:03.577][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:32:03.603][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:32:03.827][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:03.956][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000c72}
+[20:32:04.085][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:04.153][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:32:04.187][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c201c501b3c0}
+[20:32:04.403][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:04.532][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000fa2}
+[20:32:04.653][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:04.718][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:32:04.744][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:290be5000a00000018}
+[20:32:04.837][W][samsung_ac:027]: update
+[20:32:04.840][D][device_state_tracker:046]: No change in value for device: 00
+[20:32:04.840][C][samsung_ac:057]: Configured devices: 00, c8
+[20:32:04.857][C][samsung_ac:069]: Discovered devices:
+[20:32:04.858][C][samsung_ac:070]:   Outdoor: c8
+[20:32:04.858][C][samsung_ac:071]:   Indoor:  00
+[20:32:04.960][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:05.085][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:05.217][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:05.271][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:32:05.323][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000300000000e9}
+[20:32:05.540][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:05.669][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000136d}
+[20:32:05.798][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:05.855][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:300000041700000062}
+[20:32:05.881][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:05.885][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:05.990][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:05.990][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:05.991][S][number]: 'Target temperature' >> 30.00
+[20:32:05.991][S][climate]: 'Warmtepomp climate' >>
+[20:32:05.991][S][climate]:   Mode: OFF
+[20:32:05.991][S][climate]:   Fan Mode: ON
+[20:32:05.991][S][climate]:   Custom Fan Mode: Turbo
+[20:32:05.991][S][climate]:   Current Temperature: 20.00°C
+[20:32:05.991][S][climate]:   Target Temperature: 30.00°C
+[20:32:05.991][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:05.992][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:06.108][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:06.235][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:32:06.363][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:06.440][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:32:06.458][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:06.544][S][sensor]: 'Outdoor error code' >> 0 
+[20:32:06.545][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:32:06.545][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:32:06.545][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:32:06.670][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:06.798][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:32:06.928][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:06.997][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:32:07.020][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:07.236][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:07.365][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000003ae}
+[20:32:07.492][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:07.543][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:304.000000; inverter_power[W]:182.400009}}
+[20:32:07.569][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b9020f75}
+[20:32:07.789][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:07.922][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:08.051][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:08.114][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009700011e00004b}
+[20:32:08.139][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c201c401b3c1}
+[20:32:08.367][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:08.492][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000678}
+[20:32:08.612][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:08.680][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:32:08.706][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:2a0beb00000000001f}
+[20:32:08.919][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:09.050][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000006ab}
+[20:32:09.177][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:09.235][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3309877d80743d0034}
+[20:32:09.259][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000400000000ee}
+[20:32:09.515][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:09.632][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:09.761][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:09.830][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:32:09.846][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:09.867][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:09.935][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:32:09.935][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:09.936][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:09.936][S][number]: 'Target temperature' >> 30.00
+[20:32:09.936][S][climate]: 'Warmtepomp climate' >>
+[20:32:09.936][S][climate]:   Mode: OFF
+[20:32:09.936][S][climate]:   Fan Mode: ON
+[20:32:09.936][S][climate]:   Custom Fan Mode: Turbo
+[20:32:09.936][S][climate]:   Current Temperature: 20.00°C
+[20:32:09.936][S][climate]:   Target Temperature: 30.00°C
+[20:32:09.937][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:09.937][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:10.068][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:10.197][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:10.331][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:10.403][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:32:10.421][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:10.638][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:10.762][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:32:10.815][D][samsung_ac:905]: Sending controller registration request...
+[20:32:10.893][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:10.959][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:32:10.983][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:11.199][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:11.327][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:11.458][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:11.506][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:32:11.527][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b902106a}
+[20:32:11.754][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:11.881][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000e70}
+[20:32:12.019][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:12.078][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:32:12.105][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c201c401b4f8}
+[20:32:12.327][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:12.455][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000011bc}
+[20:32:12.575][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:12.647][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:32:12.668][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:2b0bec00060000001f}
+[20:32:12.882][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:13.010][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000011bc}
+[20:32:13.141][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:13.199][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:32:13.223][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000500000000ef}
+[20:32:13.470][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:13.596][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:13.724][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:13.784][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:32:13.813][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:13.816][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:13.916][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:13.916][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:13.916][S][number]: 'Target temperature' >> 30.00
+[20:32:13.917][S][climate]: 'Warmtepomp climate' >>
+[20:32:13.917][S][climate]:   Mode: OFF
+[20:32:13.917][S][climate]:   Fan Mode: ON
+[20:32:13.917][S][climate]:   Custom Fan Mode: Turbo
+[20:32:13.917][S][climate]:   Current Temperature: 20.00°C
+[20:32:13.917][S][climate]:   Target Temperature: 30.00°C
+[20:32:13.917][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:13.917][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:14.031][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:14.160][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:32:14.296][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:14.359][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:32:14.385][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:14.596][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:14.734][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:32:14.853][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:14.920][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f000004170000007d}
+[20:32:14.949][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:15.163][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:15.288][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000057b}
+[20:32:15.441][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:15.467][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:32:15.494][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b9020f75}
+[20:32:15.579][S][sensor]: 'Outdoor error code' >> 0 
+[20:32:15.579][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:32:15.579][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:32:15.579][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:32:15.715][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:15.843][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000005a8}
+[20:32:15.973][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:16.046][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:32:16.067][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b1fc}
+[20:32:16.293][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:16.419][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:4000004000a032ac80}
+[20:32:16.546][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:16.610][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:298.000000; inverter_power[W]:178.800003}}
+[20:32:16.632][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:2c0bf5000000000007}
+[20:32:16.845][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:16.976][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000008a5}
+[20:32:17.103][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:17.160][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009700011f00004a}
+[20:32:17.192][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000600000001ed}
+[20:32:17.430][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:17.558][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:17.689][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:17.747][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:32:17.773][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:17.776][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:17.877][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:17.878][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:17.878][S][number]: 'Target temperature' >> 30.00
+[20:32:17.878][S][climate]: 'Warmtepomp climate' >>
+[20:32:17.878][S][climate]:   Mode: OFF
+[20:32:17.878][S][climate]:   Fan Mode: ON
+[20:32:17.878][S][climate]:   Custom Fan Mode: Turbo
+[20:32:17.878][S][climate]:   Current Temperature: 20.00°C
+[20:32:17.878][S][climate]:   Target Temperature: 30.00°C
+[20:32:17.879][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:17.879][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:17.994][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:18.125][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:32:18.252][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:18.321][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3409877d80743d0033}
+[20:32:18.345][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:18.616][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:18.687][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:32:18.820][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:18.886][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:32:18.909][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:18.997][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:32:19.124][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:19.252][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000a8d6}
+[20:32:19.381][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:19.428][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:32:19.454][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b9020f75}
+[20:32:19.678][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:19.807][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:19.938][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:20.007][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:32:20.029][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c501b4f8}
+[20:32:20.265][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:20.384][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:dc02004440000088ec}
+[20:32:20.502][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:20.579][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:32:20.595][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:2d0bff00000000000c}
+[20:32:20.808][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:20.825][D][samsung_ac:905]: Sending controller registration request...
+[20:32:20.936][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000136d}
+[20:32:21.068][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:21.123][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:32:21.152][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000700000000ed}
+[20:32:21.395][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:21.521][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:21.650][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:21.707][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:32:21.732][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:21.737][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:21.841][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:21.842][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:21.842][S][number]: 'Target temperature' >> 30.00
+[20:32:21.842][S][climate]: 'Warmtepomp climate' >>
+[20:32:21.842][S][climate]:   Mode: OFF
+[20:32:21.842][S][climate]:   Fan Mode: ON
+[20:32:21.842][S][climate]:   Custom Fan Mode: Turbo
+[20:32:21.842][S][climate]:   Current Temperature: 20.00°C
+[20:32:21.842][S][climate]:   Target Temperature: 30.00°C
+[20:32:21.843][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:21.843][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:21.959][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:22.090][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:22.215][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:22.284][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:32:22.312][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:22.522][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:22.649][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:32:22.783][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:22.849][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:32:22.875][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:23.087][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:23.215][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000779}
+[20:32:23.346][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:23.393][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:32:23.418][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801b9020f75}
+[20:32:23.643][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:23.770][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:4000004000a0322804}
+[20:32:23.899][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:23.972][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f0000041800000072}
+[20:32:23.995][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b4f9}
+[20:32:24.219][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:24.345][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:24.463][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:24.575][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:32:24.575][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:2e0c00000c000000fb}
+[20:32:24.644][S][sensor]: 'Outdoor error code' >> 0 
+[20:32:24.644][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:32:24.644][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:32:24.645][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:32:24.771][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:24.899][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:25.030][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:25.090][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:32:25.112][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000008007e00ff63}
+[20:32:25.355][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:25.486][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000e70}
+[20:32:25.616][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:25.673][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:298.000000; inverter_power[W]:178.800003}}
+[20:32:25.700][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:25.708][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:25.802][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:25.802][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:25.802][S][number]: 'Target temperature' >> 30.00
+[20:32:25.803][S][climate]: 'Warmtepomp climate' >>
+[20:32:25.803][S][climate]:   Mode: OFF
+[20:32:25.803][S][climate]:   Fan Mode: ON
+[20:32:25.803][S][climate]:   Custom Fan Mode: Turbo
+[20:32:25.803][S][climate]:   Current Temperature: 20.00°C
+[20:32:25.803][S][climate]:   Target Temperature: 30.00°C
+[20:32:25.803][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:25.803][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:25.920][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:26.049][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000fa2}
+[20:32:26.179][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:26.248][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009500011e000049}
+[20:32:26.273][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:26.487][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:26.616][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:32:26.742][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:26.818][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:32:26.837][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:27.054][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:27.179][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000126c}
+[20:32:27.307][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:27.354][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3509877d80743d0032}
+[20:32:27.379][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020e77}
+[20:32:27.604][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:27.739][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000126c}
+[20:32:27.862][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:27.933][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:32:27.957][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c201c401b3ff}
+[20:32:28.049][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:32:28.179][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:28.308][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000017f}
+[20:32:28.429][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:28.496][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:32:28.520][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:2f0c010028000000df}
+[20:32:28.737][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:28.866][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000001ac}
+[20:32:28.991][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:29.053][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:32:29.076][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000000161af5d1c2}
+[20:32:29.319][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:29.450][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:d3020000000000442b}
+[20:32:29.582][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:29.634][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:32:29.666][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:29.666][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:29.765][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:29.765][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:29.765][S][number]: 'Target temperature' >> 30.00
+[20:32:29.766][S][climate]: 'Warmtepomp climate' >>
+[20:32:29.766][S][climate]:   Mode: OFF
+[20:32:29.766][S][climate]:   Fan Mode: ON
+[20:32:29.766][S][climate]:   Custom Fan Mode: Turbo
+[20:32:29.766][S][climate]:   Current Temperature: 20.00°C
+[20:32:29.766][S][climate]:   Target Temperature: 30.00°C
+[20:32:29.766][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:29.766][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:29.890][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:30.012][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000678}
+[20:32:30.140][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:30.211][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:32:30.235][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:30.448][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:30.576][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000443a}
+[20:32:30.709][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:30.775][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:32:30.799][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:30.852][D][samsung_ac:905]: Sending controller registration request...
+[20:32:31.018][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:31.143][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000009a4}
+[20:32:31.272][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:31.323][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:32:31.345][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:32:31.570][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:31.699][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000009a4}
+[20:32:31.825][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:31.895][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:32:31.919][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b4f9}
+[20:32:32.146][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:32.270][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ca1}
+[20:32:32.393][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:32.460][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:32:32.483][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:300fab000000000041}
+[20:32:32.696][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:32.825][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ca1}
+[20:32:32.963][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:33.013][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f0000041800000072}
+[20:32:33.039][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000001101e1225d2}
+[20:32:33.284][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:33.411][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:33.538][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:33.600][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:32:33.625][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:33.629][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:33.713][S][sensor]: 'Outdoor error code' >> 0 
+[20:32:33.713][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:32:33.713][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:32:33.713][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:32:33.713][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:33.714][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:33.714][S][number]: 'Target temperature' >> 30.00
+[20:32:33.714][S][climate]: 'Warmtepomp climate' >>
+[20:32:33.714][S][climate]:   Mode: OFF
+[20:32:33.714][S][climate]:   Fan Mode: ON
+[20:32:33.714][S][climate]:   Custom Fan Mode: Turbo
+[20:32:33.714][S][climate]:   Current Temperature: 20.00°C
+[20:32:33.714][S][climate]:   Target Temperature: 30.00°C
+[20:32:33.715][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:33.715][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:33.850][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:33.975][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:34.104][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:34.173][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:32:34.198][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:34.411][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:34.538][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000012bf}
+[20:32:34.668][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:34.738][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:298.000000; inverter_power[W]:178.800003}}
+[20:32:34.761][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:34.837][W][samsung_ac:027]: update
+[20:32:34.840][D][device_state_tracker:046]: No change in value for device: 00
+[20:32:34.845][C][samsung_ac:057]: Configured devices: 00, c8
+[20:32:34.845][C][samsung_ac:069]: Discovered devices:
+[20:32:34.847][C][samsung_ac:070]:   Outdoor: c8
+[20:32:34.847][C][samsung_ac:071]:   Indoor:  00
+[20:32:34.975][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:35.112][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:32:35.234][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:35.293][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009500011e000049}
+[20:32:35.317][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:32:35.530][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:35.659][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:32:35.789][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:35.857][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:32:35.885][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c201c401b4c6}
+[20:32:36.136][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:36.238][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000037d}
+[20:32:36.354][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:36.421][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3609877d80743d0031}
+[20:32:36.447][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:310facfff100000049}
+[20:32:36.661][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:36.792][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:36.946][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:36.975][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:32:36.999][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:030000021b1e1000fd}
+[20:32:37.085][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:32:37.245][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:37.372][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:37.502][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:37.570][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:32:37.598][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:37.598][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:37.688][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:37.688][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:37.689][S][number]: 'Target temperature' >> 30.00
+[20:32:37.689][S][climate]: 'Warmtepomp climate' >>
+[20:32:37.689][S][climate]:   Mode: OFF
+[20:32:37.689][S][climate]:   Fan Mode: ON
+[20:32:37.689][S][climate]:   Custom Fan Mode: Turbo
+[20:32:37.689][S][climate]:   Current Temperature: 20.00°C
+[20:32:37.689][S][climate]:   Target Temperature: 30.00°C
+[20:32:37.690][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:37.690][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:37.812][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:37.940][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:32:38.067][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:38.135][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:32:38.159][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:38.374][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:38.501][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000009a4}
+[20:32:38.631][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:38.700][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:32:38.723][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:38.940][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:39.067][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ba6}
+[20:32:39.196][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:39.244][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:32:39.271][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020e77}
+[20:32:39.497][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:39.622][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:39.751][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:39.822][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:32:39.852][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b6fb}
+[20:32:40.072][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:40.196][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00009804344065a093}
+[20:32:40.316][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:40.385][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:32:40.409][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:320fad002300000066}
+[20:32:40.623][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:40.750][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000ea3}
+[20:32:40.868][D][samsung_ac:905]: Sending controller registration request...
+[20:32:40.949][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:32:40.969][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000300000000e9}
+[20:32:41.208][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:41.335][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000012bf}
+[20:32:41.465][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:41.527][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:32:41.586][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:41.586][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:41.655][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:41.656][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:41.656][S][number]: 'Target temperature' >> 30.00
+[20:32:41.656][S][climate]: 'Warmtepomp climate' >>
+[20:32:41.656][S][climate]:   Mode: OFF
+[20:32:41.656][S][climate]:   Fan Mode: ON
+[20:32:41.656][S][climate]:   Custom Fan Mode: Turbo
+[20:32:41.656][S][climate]:   Current Temperature: 20.00°C
+[20:32:41.656][S][climate]:   Target Temperature: 30.00°C
+[20:32:41.657][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:41.657][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:41.772][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:41.921][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:42.029][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:42.099][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f0000041800000072}
+[20:32:42.126][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:42.338][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:42.470][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:42.662][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:42.667][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:32:42.690][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:42.776][S][sensor]: 'Outdoor error code' >> 0 
+[20:32:42.777][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:32:42.777][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:32:42.777][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:32:42.901][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:43.030][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:43.162][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:43.210][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:32:43.233][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:32:43.456][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:43.584][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000027c}
+[20:32:43.714][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:43.784][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:300.000000; inverter_power[W]:180.000000}}
+[20:32:43.816][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c201c401b3c1}
+[20:32:44.031][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:44.158][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000005a8}
+[20:32:44.279][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:44.348][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009600011f00004b}
+[20:32:44.372][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:330fae000200000045}
+[20:32:44.587][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:44.720][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:44.843][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:44.901][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:32:44.928][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000400000000ee}
+[20:32:45.170][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:45.302][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000009a4}
+[20:32:45.429][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:45.491][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3707877d80743d003e}
+[20:32:45.513][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:45.516][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:45.617][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:45.617][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:45.618][S][number]: 'Target temperature' >> 30.00
+[20:32:45.618][S][climate]: 'Warmtepomp climate' >>
+[20:32:45.618][S][climate]:   Mode: OFF
+[20:32:45.618][S][climate]:   Fan Mode: ON
+[20:32:45.618][S][climate]:   Custom Fan Mode: Turbo
+[20:32:45.618][S][climate]:   Current Temperature: 20.00°C
+[20:32:45.618][S][climate]:   Target Temperature: 30.00°C
+[20:32:45.618][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:45.619][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:45.735][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:45.864][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f00000aa7}
+[20:32:45.992][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:46.073][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:60°C; ou_condenser_mid_temp:5°C}}
+[20:32:46.087][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:46.174][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:32:46.299][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:46.431][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:46.559][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:46.626][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:32:46.651][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:46.864][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:46.994][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:47.122][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:47.172][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:32:47.197][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:32:47.419][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:47.548][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:47.677][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:47.746][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:32:47.770][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c201c501b3c0}
+[20:32:47.996][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:48.124][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000010bd}
+[20:32:48.241][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:48.312][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:32:48.346][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:340fb500000000005b}
+[20:32:48.577][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:48.681][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000010bd}
+[20:32:48.807][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:48.864][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:32:48.889][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000500000000ef}
+[20:32:49.141][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:49.261][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000000ad}
+[20:32:49.391][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:49.452][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:32:49.477][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:49.480][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:49.580][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:49.580][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:49.581][S][number]: 'Target temperature' >> 30.00
+[20:32:49.581][S][climate]: 'Warmtepomp climate' >>
+[20:32:49.581][S][climate]:   Mode: OFF
+[20:32:49.581][S][climate]:   Fan Mode: ON
+[20:32:49.581][S][climate]:   Custom Fan Mode: Turbo
+[20:32:49.581][S][climate]:   Current Temperature: 20.00°C
+[20:32:49.581][S][climate]:   Target Temperature: 30.00°C
+[20:32:49.581][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:49.582][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:49.698][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:49.828][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000789400000153}
+[20:32:49.961][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:50.025][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:32:50.049][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:50.268][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:50.390][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000027c}
+[20:32:50.522][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:50.590][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:32:50.614][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:50.829][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:50.884][D][samsung_ac:905]: Sending controller registration request...
+[20:32:50.955][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:51.087][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:51.132][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f0000041800000072}
+[20:32:51.157][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:32:51.382][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:51.511][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000c9b7}
+[20:32:51.639][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:51.711][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:32:51.734][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c501b4f8}
+[20:32:51.820][S][sensor]: 'Outdoor error code' >> 0 
+[20:32:51.820][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:32:51.821][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:32:51.821][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:32:51.957][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:52.086][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:52.213][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:52.274][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:32:52.299][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:350fb6000000000059}
+[20:32:52.522][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:52.639][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000779}
+[20:32:52.774][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:52.834][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:302.000000; inverter_power[W]:181.200012}}
+[20:32:52.851][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000600000001ed}
+[20:32:53.096][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:53.225][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:d3020000000000442b}
+[20:32:53.354][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:53.412][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009500011e000049}
+[20:32:53.445][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:53.445][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:53.545][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:53.545][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:53.545][S][number]: 'Target temperature' >> 30.00
+[20:32:53.546][S][climate]: 'Warmtepomp climate' >>
+[20:32:53.546][S][climate]:   Mode: OFF
+[20:32:53.546][S][climate]:   Fan Mode: ON
+[20:32:53.546][S][climate]:   Custom Fan Mode: Turbo
+[20:32:53.546][S][climate]:   Current Temperature: 20.00°C
+[20:32:53.546][S][climate]:   Target Temperature: 30.00°C
+[20:32:53.546][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:53.546][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:53.662][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:53.791][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000c72}
+[20:32:53.927][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:53.988][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:32:54.021][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:54.227][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:54.364][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:32:54.483][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:54.550][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3807877d80743d0031}
+[20:32:54.577][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:54.790][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:54.919][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:55.051][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:55.108][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:32:55.129][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801bb020f77}
+[20:32:55.208][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:32:55.345][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:55.474][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:55.602][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:55.672][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:32:55.700][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:01a001c001c501b6c7}
+[20:32:55.921][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:56.050][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:56.167][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:56.235][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:32:56.260][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:360fb700010000005a}
+[20:32:56.476][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:56.605][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:56.732][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:56.790][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:32:56.821][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000700000000ed}
+[20:32:57.059][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:57.187][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000027c}
+[20:32:57.318][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:57.375][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:32:57.399][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:32:57.404][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:32:57.506][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:32:57.506][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:32:57.506][S][number]: 'Target temperature' >> 30.00
+[20:32:57.507][S][climate]: 'Warmtepomp climate' >>
+[20:32:57.507][S][climate]:   Mode: OFF
+[20:32:57.507][S][climate]:   Fan Mode: ON
+[20:32:57.507][S][climate]:   Custom Fan Mode: Turbo
+[20:32:57.507][S][climate]:   Current Temperature: 20.00°C
+[20:32:57.507][S][climate]:   Target Temperature: 30.00°C
+[20:32:57.507][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:32:57.507][S][select]: 'Warmtepomp mode' >> Auto
+[20:32:57.624][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:57.752][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:32:57.883][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:57.951][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:32:57.974][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:32:58.240][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:58.340][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000047a}
+[20:32:58.446][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:58.514][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:32:58.539][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:32:58.752][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:58.881][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000678}
+[20:32:59.012][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:59.059][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:32:59.085][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801bb020f77}
+[20:32:59.308][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:32:59.436][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000678}
+[20:32:59.567][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:32:59.634][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:32:59.659][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c501b4f8}
+[20:32:59.883][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:00.012][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000977}
+[20:33:00.131][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:00.202][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f0000041800000072}
+[20:33:00.224][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:370fb8000000000055}
+[20:33:00.437][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:00.566][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000977}
+[20:33:00.695][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:00.754][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:33:00.778][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000008007e00ff63}
+[20:33:00.864][S][sensor]: 'Outdoor error code' >> 0 
+[20:33:00.864][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:33:00.864][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:33:00.864][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:33:00.882][D][samsung_ac:905]: Sending controller registration request...
+[20:33:01.023][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:01.151][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:01.282][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:01.339][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:8960; EEV_C:0; EEV_D:160}}
+[20:33:01.363][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:33:01.371][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:33:01.471][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:33:01.471][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:33:01.471][S][number]: 'Target temperature' >> 30.00
+[20:33:01.472][S][climate]: 'Warmtepomp climate' >>
+[20:33:01.472][S][climate]:   Mode: OFF
+[20:33:01.472][S][climate]:   Fan Mode: ON
+[20:33:01.472][S][climate]:   Custom Fan Mode: Turbo
+[20:33:01.472][S][climate]:   Current Temperature: 20.00°C
+[20:33:01.472][S][climate]:   Target Temperature: 30.00°C
+[20:33:01.472][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:33:01.472][S][select]: 'Warmtepomp mode' >> Auto
+[20:33:01.587][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:01.720][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:01.844][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:01.916][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.100000; inverter_voltage[VDC]:298.000000; inverter_power[W]:181.779999}}
+[20:33:01.941][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:33:02.151][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:02.279][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000f71}
+[20:33:02.409][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:02.480][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009500011f000048}
+[20:33:02.502][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:33:02.718][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:02.847][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:02.975][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:03.022][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0236c0cb0200a62883}
+[20:33:03.048][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:33:03.276][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:03.400][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000011bc}
+[20:33:03.530][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:03.595][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3907877d80743d0030}
+[20:33:03.620][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b8f5}
+[20:33:03.846][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:03.974][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:ffffff6494000010a1}
+[20:33:04.095][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:04.161][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:33:04.196][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:380fbf00000000005d}
+[20:33:04.271][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:33:04.401][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:04.530][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:04.658][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:04.717][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:33:04.743][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000000161af5d1c2}
+[20:33:04.839][W][samsung_ac:027]: update
+[20:33:04.843][D][device_state_tracker:046]: No change in value for device: 00
+[20:33:04.843][C][samsung_ac:057]: Configured devices: 00, c8
+[20:33:04.860][C][samsung_ac:069]: Discovered devices:
+[20:33:04.860][C][samsung_ac:070]:   Outdoor: c8
+[20:33:04.860][C][samsung_ac:071]:   Indoor:  00
+[20:33:04.986][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:05.116][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000047a}
+[20:33:05.242][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:05.301][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:33:05.329][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:33:05.333][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:33:05.435][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:33:05.435][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:33:05.435][S][number]: 'Target temperature' >> 30.00
+[20:33:05.436][S][climate]: 'Warmtepomp climate' >>
+[20:33:05.436][S][climate]:   Mode: OFF
+[20:33:05.436][S][climate]:   Fan Mode: ON
+[20:33:05.436][S][climate]:   Custom Fan Mode: Turbo
+[20:33:05.436][S][climate]:   Current Temperature: 20.00°C
+[20:33:05.436][S][climate]:   Target Temperature: 30.00°C
+[20:33:05.436][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:33:05.436][S][select]: 'Warmtepomp mode' >> Auto
+[20:33:05.552][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:05.680][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:4000004000a032ac80}
+[20:33:05.807][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:05.876][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:33:05.900][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:33:06.114][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:06.243][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000678}
+[20:33:06.372][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:06.449][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:33:06.467][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:33:06.679][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:06.807][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:06.937][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:06.987][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:33:07.016][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801bb020f77}
+[20:33:07.234][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:07.370][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000876}
+[20:33:07.492][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:07.561][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:33:07.585][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b4f9}
+[20:33:07.809][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:07.936][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000b75}
+[20:33:08.056][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:08.126][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:01242438c3003737b0}
+[20:33:08.151][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:390fc0000000000023}
+[20:33:08.363][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:08.495][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000b75}
+[20:33:08.624][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:08.683][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:33:08.704][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:03000001101e1225d2}
+[20:33:08.949][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:09.077][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:09.212][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:09.264][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f0000041800000072}
+[20:33:09.291][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:33:09.295][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:33:09.401][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:33:09.402][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:33:09.402][S][number]: 'Target temperature' >> 30.00
+[20:33:09.402][S][climate]: 'Warmtepomp climate' >>
+[20:33:09.402][S][climate]:   Mode: OFF
+[20:33:09.402][S][climate]:   Fan Mode: ON
+[20:33:09.402][S][climate]:   Custom Fan Mode: Turbo
+[20:33:09.402][S][climate]:   Current Temperature: 20.00°C
+[20:33:09.402][S][climate]:   Target Temperature: 30.00°C
+[20:33:09.403][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:33:09.403][S][select]: 'Warmtepomp mode' >> Auto
+[20:33:09.519][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:09.640][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000010bd}
+[20:33:09.773][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:09.886][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:36; inverter_target_frequency[Hz]:36; inverter_current_frequency[Hz]:36; ou_bldc_fan:1; ou_error_code:00}}
+[20:33:09.916][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:33:10.005][S][sensor]: 'Outdoor error code' >> 0 
+[20:33:10.005][S][sensor]: 'Inverter order frequency' >> 36 Hz
+[20:33:10.005][S][sensor]: 'Inverter target frequency' >> 36 Hz
+[20:33:10.006][S][sensor]: 'Inverter current frequency' >> 36 Hz
+[20:33:10.079][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:10.205][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000116f}
+[20:33:10.339][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:10.404][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:126; EEV_B:9216; EEV_C:0; EEV_D:160}}
+[20:33:10.430][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:33:10.652][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:10.771][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000136d}
+[20:33:10.885][D][samsung_ac:905]: Sending controller registration request...
+[20:33:10.952][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:36; inverter_total_capacity_requirement[kW]:5.100000; inverter_current[ADC]:6.000000; inverter_voltage[VDC]:304.000000; inverter_power[W]:182.400009}}
+[20:33:10.976][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f801ba020f76}
+[20:33:11.197][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:11.327][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:11.524][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:11.531][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f4;raw:ff009500011f000048}
+[20:33:11.549][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019f01c201c401b6fb}
+[20:33:11.776][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:11.904][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:12.025][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:12.094][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f8;raw:0148b0f31800343026}
+[20:33:12.112][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:3a0fc1fff10000002f}
+[20:33:12.326][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:12.455][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:12.591][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:12.641][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:f5;raw:3a07877d80743d0033}
+[20:33:12.666][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:030000021b1e1000fd}
+[20:33:12.911][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:13.040][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000678}
+[20:33:13.169][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:13.229][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:8a; ou_4way_valve:1; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:8°C; ou_discharge_temp:59°C; ou_condenser_mid_temp:5°C}}
+[20:33:13.255][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:33:13.258][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:33:13.343][S][sensor]: 'Outdoor temperature' >> 8.0 °C
+[20:33:13.343][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:33:13.343][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:33:13.344][S][number]: 'Target temperature' >> 30.00
+[20:33:13.344][S][climate]: 'Warmtepomp climate' >>
+[20:33:13.344][S][climate]:   Mode: OFF
+[20:33:13.344][S][climate]:   Fan Mode: ON
+[20:33:13.344][S][climate]:   Custom Fan Mode: Turbo
+[20:33:13.344][S][climate]:   Current Temperature: 20.00°C
+[20:33:13.344][S][climate]:   Target Temperature: 30.00°C
+[20:33:13.344][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:33:13.344][S][select]: 'Warmtepomp mode' >> Auto
+[20:33:13.477][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:13.604][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:d3020000000000442b}
+[20:33:13.734][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:13.802][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:55°C}}
+[20:33:13.833][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:33:14.040][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:14.168][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000044e9}
+[20:33:14.298][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:14.366][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c2;raw:4b0000000000000041}
+[20:33:14.391][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:33:14.604][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:14.741][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:14.864][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:14.910][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c3;raw:0000003f0010000024}
+[20:33:14.935][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1b;raw:01ea00f901ba020f77}
+[20:33:15.160][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:15.288][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:000000549400000a74}
+[20:33:15.419][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:15.488][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:c5;raw:00000000000100000c}
+[20:33:15.515][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1c;raw:019e01c201c401b6fa}
+[20:33:15.742][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:15.868][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000007e}
+[20:33:15.984][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:16.053][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:cf;raw:000000000000000007}
+[20:33:16.078][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1d;raw:3b1393001900000077}
+[20:33:16.291][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:16.417][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000106e}
+[20:33:16.547][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:16.606][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:80;raw:00020050050000001f}
+[20:33:16.630][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:21;raw:0300000300000000e9}
+[20:33:16.875][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:17.001][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000116f}
+[20:33:17.131][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:17.188][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:82;raw:020111332330373778}
+[20:33:17.214][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:30°C; room_temp:20°C; pipe_in:40°C; pipe_out:52°C; power:0; wind_direction:31; fanspeed:7; mode:00}}
+[20:33:17.217][W][samsung_ac:532]: Unsupported alt_mode 0
+[20:33:17.322][S][sensor]: 'Indoor EVA in temperature' >> 40.0 °C
+[20:33:17.322][S][sensor]: 'Indoor EVA out temperature' >> 52.0 °C
+[20:33:17.322][S][number]: 'Target temperature' >> 30.00
+[20:33:17.323][S][climate]: 'Warmtepomp climate' >>
+[20:33:17.323][S][climate]:   Mode: OFF
+[20:33:17.323][S][climate]:   Fan Mode: ON
+[20:33:17.323][S][climate]:   Custom Fan Mode: Turbo
+[20:33:17.323][S][climate]:   Current Temperature: 20.00°C
+[20:33:17.323][S][climate]:   Target Temperature: 30.00°C
+[20:33:17.323][S][sensor]: 'Room temperature' >> 20.0 °C
+[20:33:17.323][S][select]: 'Warmtepomp mode' >> Auto
+[20:33:17.439][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:17.566][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:0000009c8f000012bf}
+[20:33:17.698][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:17.770][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[20:33:17.789][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:40;raw:21e00000003300077d}
+[20:33:18.036][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
+[20:33:18.131][D][samsung_ac:936]: RECV: {src:c8;dst:f0;cmd:86;raw:00000054940000136d}
+[20:33:18.261][D][samsung_ac:936]: RECV: {src:c8;dst:ad;cmd:d1;raw:1100000000000000a5}
+[20:33:18.330][D][samsung_ac:936]: RECV: {src:c8;dst:00;cmd:89;raw:2f0000041900000073}
+[20:33:18.354][D][samsung_ac:936]: RECV: {src:00;dst:c8;cmd:1a;raw:81a8f8004200000041}
+[20:33:18.566][D][samsung_ac:936]: RECV: {src:c8;dst:de;cmd:c7;raw:0101000000000000d1}
