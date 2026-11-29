@@ -1068,6 +1068,21 @@ namespace esphome
                 // Cast to int8_t first to preserve sign (uint8_t wraps negative values), then to float
                 float temp = static_cast<float>(static_cast<int8_t>(nonpacket_.commandC0.outdoor_unit_outdoor_temp.to_celsius()));
                 target->set_outdoor_temperature(nonpacket_.src, temp);
+
+                // Publish the remaining CmdC0 fields as custom sensors (message numbers 0xC0xx)
+                target->set_custom_sensor(nonpacket_.src, 0xC001, (float)nonpacket_.commandC0.outdoor_unit_operation_mode);
+                target->set_custom_sensor(nonpacket_.src, 0xC002, nonpacket_.commandC0.outdoor_unit_4_way_valve ? 1.0f : 0.0f);
+                target->set_custom_sensor(nonpacket_.src, 0xC003, nonpacket_.commandC0.outdoor_unit_hot_gas_bypass ? 1.0f : 0.0f);
+                target->set_custom_sensor(nonpacket_.src, 0xC004, nonpacket_.commandC0.outdoor_unit_compressor ? 1.0f : 0.0f);
+                target->set_custom_sensor(nonpacket_.src, 0xC005, (float)nonpacket_.commandC0.outdoor_unit_ac_fan);
+                target->set_custom_sensor(nonpacket_.src, 0xC006, nonpacket_.commandC0.outdoor_unit_discharge_temp.to_celsius());
+                target->set_custom_sensor(nonpacket_.src, 0xC007, nonpacket_.commandC0.outdoor_unit_condenser_mid_temp.to_celsius());
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::CmdC1)
+            {
+
+                // CmdC1 comes from the outdoor unit and contains the sump (oil) temperature
+                target->set_custom_sensor(nonpacket_.src, 0xC101, nonpacket_.commandC1.outdoor_unit_sump_temp.to_celsius());
             }
             else if (nonpacket_.cmd == NonNasaCommand::Cmd8D)
             {
@@ -1112,6 +1127,38 @@ namespace esphome
                 target->set_custom_sensor(nonpacket_.src, 0xF007, (float)nonpacket_.commandF0.inverter_current_frequency_hz);
                 target->set_custom_sensor(nonpacket_.src, 0xF004, nonpacket_.commandF0.outdoor_unit_defrost_control ? 1.0f : 0.0f);
                 target->set_custom_sensor(nonpacket_.src, 0xF008, (float)nonpacket_.commandF0.outdoor_unit_bldc_fan);
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::CmdF1)
+            {
+
+                // CmdF1 comes from the outdoor unit and contains the EEV (expansion valve) positions
+                target->set_custom_sensor(nonpacket_.src, 0xF101, (float)nonpacket_.commandF1.outdoor_unit_EEV_A);
+                target->set_custom_sensor(nonpacket_.src, 0xF102, (float)nonpacket_.commandF1.outdoor_unit_EEV_B);
+                target->set_custom_sensor(nonpacket_.src, 0xF103, (float)nonpacket_.commandF1.outdoor_unit_EEV_C);
+                target->set_custom_sensor(nonpacket_.src, 0xF104, (float)nonpacket_.commandF1.outdoor_unit_EEV_D);
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::CmdF3)
+            {
+
+                // CmdF3 comes from the outdoor unit and contains inverter electrical data.
+                // Some NonNASA units (e.g. heat pumps) report power via CmdF3 instead of Cmd8D,
+                // so feed the same dedicated power/energy sensors as Cmd8D does.
+                target->set_outdoor_instantaneous_power(nonpacket_.src, nonpacket_.commandF3.inverter_power_w);
+                target->set_outdoor_current(nonpacket_.src, nonpacket_.commandF3.inverter_current_a);
+                target->set_outdoor_voltage(nonpacket_.src, nonpacket_.commandF3.inverter_voltage_v);
+
+                // Calculate cumulative energy by integrating power over time using trapezoidal rule
+                // (same approach as Cmd8D above)
+                CumulativeEnergyTracker &tracker = cumulative_energy_trackers_[nonpacket_.src];
+                const uint32_t now = millis();
+                update_cumulative_energy_tracker(tracker, nonpacket_.commandF3.inverter_power_w, now);
+
+                // Publish cumulative energy in Wh; the sensor's multiply: 0.001 filter converts to kWh
+                float cumulative_energy_wh = static_cast<float>(tracker.accumulated_energy_kwh * 1000.0);
+                target->set_outdoor_cumulative_energy(nonpacket_.src, cumulative_energy_wh);
+
+                target->set_custom_sensor(nonpacket_.src, 0xF301, (float)nonpacket_.commandF3.inverter_max_frequency_hz);
+                target->set_custom_sensor(nonpacket_.src, 0xF302, nonpacket_.commandF3.inverter_total_capacity_requirement_kw);
             }
             else if (nonpacket_.cmd == NonNasaCommand::CmdC6)
             {
