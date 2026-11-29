@@ -320,7 +320,7 @@ namespace esphome
         std::string Temperature::to_string()
         {
             std::string str;
-            str += std::to_string(temperature);
+            str += std::to_string(static_cast<int>(to_celsius()));
             str += temperature_unit_to_string(unit);
             return str;
         }
@@ -329,7 +329,11 @@ namespace esphome
         {
             switch (unit)
             {
-            case TemperatureUnit::Celsius:    return temperature;
+            case TemperatureUnit::Celsius:
+                // decode() stores (raw - 55) mod 256; for raw bytes >= 0x80 the true value
+                // is negative (int8 semantics), so unwrap via the raw byte to get e.g.
+                // -9 °C instead of 247 °C for condenser/outdoor temps in cold weather.
+                return static_cast<float>(static_cast<int8_t>(static_cast<uint8_t>(temperature + 55)) - 55);
             case TemperatureUnit::Fahrenheit: return ((temperature - 32) * 5.0) / 9.0;
             default:                          return temperature;
             }
@@ -439,6 +443,16 @@ namespace esphome
             return str;
         }
 
+        std::string NonNasaCommand1C::to_string()
+        {
+            std::string str;
+            str += "room_temp[°C]:" + std::to_string(room_temp_c) + "; ";
+            str += "water_outlet_temp[°C]:" + std::to_string(water_outlet_temp_c) + "; ";
+            str += "water_temp_2[°C]:" + std::to_string(water_temp_2_c) + "; ";
+            str += "dhw_tank_temp[°C]:" + std::to_string(dhw_tank_temp_c);
+            return str;
+        }
+
         std::string NonNasaDataPacket::to_string()
         {
             std::string str;
@@ -448,6 +462,11 @@ namespace esphome
             str += "cmd:" + long_to_hex((uint8_t)cmd) + ";";
             switch (cmd)
             {
+            case NonNasaCommand::Cmd1C:
+            {
+                str += "command1C:{" + command1C.to_string() + "}";
+                break;
+            }
             case NonNasaCommand::Cmd20:
             {
                 str += "command20:{" + command20.to_string() + "}";
@@ -535,6 +554,15 @@ namespace esphome
             cmd = (NonNasaCommand)data[3];
             switch (cmd)
             {
+            case NonNasaCommand::Cmd1C:
+                // Heat-pump hydro unit temperatures: four big-endian int16 values in 0.1 °C
+                // (verified against the unit display: room 23.5, water outlet 28.1, tank 45.1)
+                command1C.room_temp_c = (float)((data[4] << 8) | data[5]) / 10.0f;
+                command1C.water_outlet_temp_c = (float)((data[6] << 8) | data[7]) / 10.0f;
+                command1C.water_temp_2_c = (float)((data[8] << 8) | data[9]) / 10.0f;
+                command1C.dhw_tank_temp_c = (float)((data[10] << 8) | data[11]) / 10.0f;
+                return {DecodeResultType::Processed, 14};
+
             case NonNasaCommand::Cmd20:
                 command20.target_temp = Temperature::decode(data[4]);
                 command20.room_temp = Temperature::decode(data[5]);
@@ -944,7 +972,19 @@ namespace esphome
                 indoor_unit_awake = true;
             }
 
-            if (nonpacket_.cmd == NonNasaCommand::Cmd20)
+            if (nonpacket_.cmd == NonNasaCommand::Cmd1C)
+            {
+
+                // Cmd1C comes from the indoor/hydro unit of heat pumps and carries 0.1 °C
+                // resolution temperatures (room, water outlet, DHW tank). Publish as custom
+                // sensors 0x1C01-0x1C04; do not override set_room_temperature here because
+                // Cmd20 also reports (integer-resolution) room temperature.
+                target->set_custom_sensor(nonpacket_.src, 0x1C01, nonpacket_.command1C.room_temp_c);
+                target->set_custom_sensor(nonpacket_.src, 0x1C02, nonpacket_.command1C.water_outlet_temp_c);
+                target->set_custom_sensor(nonpacket_.src, 0x1C03, nonpacket_.command1C.water_temp_2_c);
+                target->set_custom_sensor(nonpacket_.src, 0x1C04, nonpacket_.command1C.dhw_tank_temp_c);
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::Cmd20)
             {
                 // We may occasionally not receive a control_acknowledgement message when sending a control
                 // packet, so as a backup approach check if the state of the device matches that of the
