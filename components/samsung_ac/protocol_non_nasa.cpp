@@ -68,6 +68,10 @@ namespace esphome
 
         std::map<std::string, CumulativeEnergyTracker> cumulative_energy_trackers_;
 
+        // Last seen CmdC3 power factor per source address (CmdF3 and CmdC3 arrive in
+        // rotation on the same bus, so the F3 handler uses the most recent C3 value)
+        std::map<std::string, float> nonnasa_power_factor_;
+
         // Energy calculation constants
         // MIN_DELTA_MS: Minimum time delta between energy updates (100ms)
         //   - Skips calculations for very small intervals (negligible energy)
@@ -320,7 +324,7 @@ namespace esphome
         std::string Temperature::to_string()
         {
             std::string str;
-            str += std::to_string(temperature);
+            str += std::to_string(static_cast<int>(to_celsius()));
             str += temperature_unit_to_string(unit);
             return str;
         }
@@ -329,7 +333,11 @@ namespace esphome
         {
             switch (unit)
             {
-            case TemperatureUnit::Celsius:    return temperature;
+            case TemperatureUnit::Celsius:
+                // decode() stores (raw - 55) mod 256; for raw bytes >= 0x80 the true value
+                // is negative (int8 semantics), so unwrap via the raw byte to get e.g.
+                // -9 °C instead of 247 °C for condenser/outdoor temps in cold weather.
+                return static_cast<float>(static_cast<int8_t>(static_cast<uint8_t>(temperature + 55)) - 55);
             case TemperatureUnit::Fahrenheit: return ((temperature - 32) * 5.0) / 9.0;
             default:                          return temperature;
             }
@@ -439,6 +447,21 @@ namespace esphome
             return str;
         }
 
+        std::string NonNasaCommandC3::to_string()
+        {
+            return "power_factor[%]:" + std::to_string(power_factor_percent);
+        }
+
+        std::string NonNasaCommand1C::to_string()
+        {
+            std::string str;
+            str += "room_temp[°C]:" + std::to_string(room_temp_c) + "; ";
+            str += "water_outlet_temp[°C]:" + std::to_string(water_outlet_temp_c) + "; ";
+            str += "water_temp_2[°C]:" + std::to_string(water_temp_2_c) + "; ";
+            str += "dhw_tank_temp[°C]:" + std::to_string(dhw_tank_temp_c);
+            return str;
+        }
+
         std::string NonNasaDataPacket::to_string()
         {
             std::string str;
@@ -448,6 +471,16 @@ namespace esphome
             str += "cmd:" + long_to_hex((uint8_t)cmd) + ";";
             switch (cmd)
             {
+            case NonNasaCommand::Cmd1C:
+            {
+                str += "command1C:{" + command1C.to_string() + "}";
+                break;
+            }
+            case NonNasaCommand::CmdC3:
+            {
+                str += "commandC3:{" + commandC3.to_string() + "}";
+                break;
+            }
             case NonNasaCommand::Cmd20:
             {
                 str += "command20:{" + command20.to_string() + "}";
@@ -535,6 +568,19 @@ namespace esphome
             cmd = (NonNasaCommand)data[3];
             switch (cmd)
             {
+            case NonNasaCommand::Cmd1C:
+                // Heat-pump hydro unit temperatures: four big-endian int16 values in 0.1 °C
+                // (verified against the unit display: room 23.5, water outlet 28.1, tank 45.1)
+                command1C.room_temp_c = (float)((data[4] << 8) | data[5]) / 10.0f;
+                command1C.water_outlet_temp_c = (float)((data[6] << 8) | data[7]) / 10.0f;
+                command1C.water_temp_2_c = (float)((data[8] << 8) | data[9]) / 10.0f;
+                command1C.dhw_tank_temp_c = (float)((data[10] << 8) | data[11]) / 10.0f;
+                return {DecodeResultType::Processed, 14};
+
+            case NonNasaCommand::CmdC3:
+                commandC3.power_factor_percent = data[7]; // payload byte 3
+                return {DecodeResultType::Processed, 14};
+
             case NonNasaCommand::Cmd20:
                 command20.target_temp = Temperature::decode(data[4]);
                 command20.room_temp = Temperature::decode(data[5]);
@@ -615,9 +661,13 @@ namespace esphome
             case NonNasaCommand::CmdF3:
                 commandF3.inverter_max_frequency_hz = data[4];
                 commandF3.inverter_total_capacity_requirement_kw = (float)data[5] / 10;
+                // CmdF3 current is in 0.1 A units (data[8]/10 = amperes) and voltage is the
+                // DC link voltage (data[9]*2, ~300 V). Real power is I x V, e.g. 6.9 A x
+                // 296 V ~= 2 kW while heating — NOT scaled by 0.1 like Cmd8D (whose raw
+                // current is in 0.01 A units and is compensated by the sensor filter).
                 commandF3.inverter_current_a = (float)data[8] / 10;
                 commandF3.inverter_voltage_v = (float)data[9] * 2;
-                commandF3.inverter_power_w = commandF3.inverter_current_a * 0.1f * commandF3.inverter_voltage_v;
+                commandF3.inverter_power_w = commandF3.inverter_current_a * commandF3.inverter_voltage_v;
                 return {DecodeResultType::Processed, 14};
 
             default:
@@ -944,7 +994,19 @@ namespace esphome
                 indoor_unit_awake = true;
             }
 
-            if (nonpacket_.cmd == NonNasaCommand::Cmd20)
+            if (nonpacket_.cmd == NonNasaCommand::Cmd1C)
+            {
+
+                // Cmd1C comes from the indoor/hydro unit of heat pumps and carries 0.1 °C
+                // resolution temperatures (room, water outlet, DHW tank). Publish as custom
+                // sensors 0x1C01-0x1C04; do not override set_room_temperature here because
+                // Cmd20 also reports (integer-resolution) room temperature.
+                target->set_custom_sensor(nonpacket_.src, 0x1C01, nonpacket_.command1C.room_temp_c);
+                target->set_custom_sensor(nonpacket_.src, 0x1C02, nonpacket_.command1C.water_outlet_temp_c);
+                target->set_custom_sensor(nonpacket_.src, 0x1C03, nonpacket_.command1C.water_temp_2_c);
+                target->set_custom_sensor(nonpacket_.src, 0x1C04, nonpacket_.command1C.dhw_tank_temp_c);
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::Cmd20)
             {
                 // We may occasionally not receive a control_acknowledgement message when sending a control
                 // packet, so as a backup approach check if the state of the device matches that of the
@@ -1068,6 +1130,29 @@ namespace esphome
                 // Cast to int8_t first to preserve sign (uint8_t wraps negative values), then to float
                 float temp = static_cast<float>(static_cast<int8_t>(nonpacket_.commandC0.outdoor_unit_outdoor_temp.to_celsius()));
                 target->set_outdoor_temperature(nonpacket_.src, temp);
+
+                // Publish the remaining CmdC0 fields as custom sensors (message numbers 0xC0xx)
+                target->set_custom_sensor(nonpacket_.src, 0xC001, (float)nonpacket_.commandC0.outdoor_unit_operation_mode);
+                target->set_custom_sensor(nonpacket_.src, 0xC002, nonpacket_.commandC0.outdoor_unit_4_way_valve ? 1.0f : 0.0f);
+                target->set_custom_sensor(nonpacket_.src, 0xC003, nonpacket_.commandC0.outdoor_unit_hot_gas_bypass ? 1.0f : 0.0f);
+                target->set_custom_sensor(nonpacket_.src, 0xC004, nonpacket_.commandC0.outdoor_unit_compressor ? 1.0f : 0.0f);
+                target->set_custom_sensor(nonpacket_.src, 0xC005, (float)nonpacket_.commandC0.outdoor_unit_ac_fan);
+                target->set_custom_sensor(nonpacket_.src, 0xC006, nonpacket_.commandC0.outdoor_unit_discharge_temp.to_celsius());
+                target->set_custom_sensor(nonpacket_.src, 0xC007, nonpacket_.commandC0.outdoor_unit_condenser_mid_temp.to_celsius());
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::CmdC1)
+            {
+
+                // CmdC1 comes from the outdoor unit and contains the sump (oil) temperature
+                target->set_custom_sensor(nonpacket_.src, 0xC101, nonpacket_.commandC1.outdoor_unit_sump_temp.to_celsius());
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::CmdC3)
+            {
+
+                // CmdC3 payload byte 3 (data[7]) is the inverter power factor in percent (0 when idle)
+                float pf = nonpacket_.commandC3.power_factor_percent / 100.0f;
+                nonnasa_power_factor_[nonpacket_.src] = pf;
+                target->set_custom_sensor(nonpacket_.src, 0xC301, pf);
             }
             else if (nonpacket_.cmd == NonNasaCommand::Cmd8D)
             {
@@ -1112,6 +1197,44 @@ namespace esphome
                 target->set_custom_sensor(nonpacket_.src, 0xF007, (float)nonpacket_.commandF0.inverter_current_frequency_hz);
                 target->set_custom_sensor(nonpacket_.src, 0xF004, nonpacket_.commandF0.outdoor_unit_defrost_control ? 1.0f : 0.0f);
                 target->set_custom_sensor(nonpacket_.src, 0xF008, (float)nonpacket_.commandF0.outdoor_unit_bldc_fan);
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::CmdF1)
+            {
+
+                // CmdF1 comes from the outdoor unit and contains the EEV (expansion valve) positions
+                target->set_custom_sensor(nonpacket_.src, 0xF101, (float)nonpacket_.commandF1.outdoor_unit_EEV_A);
+                target->set_custom_sensor(nonpacket_.src, 0xF102, (float)nonpacket_.commandF1.outdoor_unit_EEV_B);
+                target->set_custom_sensor(nonpacket_.src, 0xF103, (float)nonpacket_.commandF1.outdoor_unit_EEV_C);
+                target->set_custom_sensor(nonpacket_.src, 0xF104, (float)nonpacket_.commandF1.outdoor_unit_EEV_D);
+            }
+            else if (nonpacket_.cmd == NonNasaCommand::CmdF3)
+            {
+
+                // CmdF3 comes from the outdoor unit and contains inverter electrical data.
+                // Some NonNASA units (e.g. heat pumps) report power via CmdF3 instead of Cmd8D,
+                // so feed the same dedicated power/energy sensors as Cmd8D does.
+                target->set_outdoor_instantaneous_power(nonpacket_.src, nonpacket_.commandF3.inverter_power_w);
+                target->set_outdoor_current(nonpacket_.src, nonpacket_.commandF3.inverter_current_a);
+                target->set_outdoor_voltage(nonpacket_.src, nonpacket_.commandF3.inverter_voltage_v);
+
+                // Calculate cumulative energy by integrating power over time using trapezoidal rule
+                // (same approach as Cmd8D above)
+                CumulativeEnergyTracker &tracker = cumulative_energy_trackers_[nonpacket_.src];
+                const uint32_t now = millis();
+                update_cumulative_energy_tracker(tracker, nonpacket_.commandF3.inverter_power_w, now);
+
+                // Publish cumulative energy in Wh; the sensor's multiply: 0.001 filter converts to kWh
+                float cumulative_energy_wh = static_cast<float>(tracker.accumulated_energy_kwh * 1000.0);
+                target->set_outdoor_cumulative_energy(nonpacket_.src, cumulative_energy_wh);
+
+                target->set_custom_sensor(nonpacket_.src, 0xF301, (float)nonpacket_.commandF3.inverter_max_frequency_hz);
+                target->set_custom_sensor(nonpacket_.src, 0xF302, nonpacket_.commandF3.inverter_total_capacity_requirement_kw);
+
+                // Estimated AC input power of the inverter: DC link power x power factor
+                // (CmdC3). Empirically matches a wall meter better than raw I x V.
+                auto pf_it = nonnasa_power_factor_.find(nonpacket_.src);
+                if (pf_it != nonnasa_power_factor_.end())
+                    target->set_custom_sensor(nonpacket_.src, 0xF303, nonpacket_.commandF3.inverter_power_w * pf_it->second);
             }
             else if (nonpacket_.cmd == NonNasaCommand::CmdC6)
             {
